@@ -1,0 +1,57 @@
+{
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Stickover"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Draggable sticky notes that float over any website. Link emails, ask AI, never lose a thought between apps.",
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "manifest_version": 3,
+  "name": "Stickover \u2014 AI Sticky Notes Over Every Page",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "version": "0.1.0",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "quick-open": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Quick-open Stickover panel"
+    },
+    "new-note": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+N",
+        "mac": "Command+Shift+N"
+      },
+      "description": "New Stickover note on this page"
+    },
+    "toggle-notes": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H",
+        "mac": "Command+Shift+H"
+      },
+      "description": "Show/hide Stickover notes"
+    }
+  }
+}
