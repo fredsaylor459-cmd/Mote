@@ -1,3 +1,12 @@
+# Stickover
+
+> **Renamed Dec 13, 2026: Mote → Stickover.** Fred renamed this project from **Mote** to **Stickover**. The GitHub repository is still `fredsaylor459-cmd/Mote` until the repo rename is completed in GitHub Settings; the product name going forward is **Stickover**.
+
+- **Live:** https://mote-eta-weld.vercel.app
+- **What it is:** Stickover — floating sticky notes / extension floating notes that stick over your work.
+
+---
+
 <div align="center">
 <img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
 </div>
