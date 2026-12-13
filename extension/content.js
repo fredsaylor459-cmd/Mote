@@ -14,6 +14,29 @@
   addBtn.title = "Add a Stickover note to this page";
   layer.appendChild(addBtn);
 
+
+  // +Note button: draggable, remembers position, defaults bottom-left clear of send arrows.
+  chrome.storage.local.get("soAddPos", (d) => {
+    if (d.soAddPos) { addBtn.style.left = d.soAddPos.x + "px"; addBtn.style.top = d.soAddPos.y + "px"; addBtn.style.bottom = "auto"; }
+  });
+  let dragMoved = false;
+  addBtn.addEventListener("mousedown", (e) => {
+    dragMoved = false;
+    const dx = e.clientX - addBtn.offsetLeft, dy = e.clientY - addBtn.offsetTop;
+    const move = (ev) => {
+      dragMoved = true;
+      addBtn.style.left = (ev.clientX - dx) + "px";
+      addBtn.style.top = (ev.clientY - dy) + "px";
+      addBtn.style.bottom = "auto";
+    };
+    const up = () => {
+      removeEventListener("mousemove", move); removeEventListener("mouseup", up);
+      if (dragMoved) chrome.storage.local.set({ soAddPos: { x: addBtn.offsetLeft, y: addBtn.offsetTop } });
+    };
+    addEventListener("mousemove", move); addEventListener("mouseup", up);
+  });
+  addBtn.addEventListener("click", (e) => { if (dragMoved) { e.stopImmediatePropagation(); dragMoved = false; } }, true);
+
   const storeKey = "stickover:" + location.origin;
   let notes = [];
 
