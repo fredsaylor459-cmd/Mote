@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Mote</string>
+    <string name="tagline">AI Sticky Notes That Float Over Every App</string>
+    <string name="nav_canvas">Canvas</string>
+    <string name="nav_board">AI Board</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_plans">Plans</string>
+    <string name="action_new_note">New Note</string>
+    <string name="action_expand_overlay">Live Overlay</string>
+    <string name="action_ai_group">AI Group</string>
+    <string name="action_ai_synthesis">AI Synthesis</string>
+    <string name="firebase_notice_title">Local On-Device AI Mode</string>
+    <string name="firebase_notice_body">Cloud Gemini synthesis &amp; cross-device sync require Firebase. On-device grouping, duplicate radar, task extraction &amp; sample drafts are active locally.</string>
+    <string name="cd_app_logo">Mote sticky note emblem</string>
+    <string name="cd_toggle_dark_mode">Toggle dark mode</string>
+    <string name="cd_drag_note">Drag floating sticky note</string>
+    <string name="cd_unpin_note">Unpin note from overlay</string>
+    <string name="cd_pin_note">Pin note to overlay</string>
+    <string name="cd_delete_note">Delete note</string>
+    <string name="cd_copy_secret">Copy API key</string>
+    <string name="cd_copy_command">Copy terminal command</string>
+    <string name="cd_reveal_secret">Reveal or hide secret</string>
+</resources>

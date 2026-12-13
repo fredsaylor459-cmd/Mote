@@ -1,0 +1,6 @@
+{
+  "name": "Mote",
+  "description": "AI sticky notes that float over your workspace, cluster ideas, detect duplicates, extract tasks, and store Key & Terminal notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

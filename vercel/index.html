@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mote — AI Sticky Notes That Float Over Every App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'note-sage': '#E8F4E5',
+        'note-cream': '#FBF9F2',
+        'note-rose': '#FFECEE',
+        'note-ink': '#191C1B',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#D3FFD5',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E21E49',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B64C62',
+        'light-on-tertiary-container': '#FFF1F1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-dim': '#D8DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DAE6D7',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6C766B',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#CC003C',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#3F493F',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .note-drag-handle { touch-action: none; cursor: grab; }
+    .note-drag-handle:active { cursor: grabbing; }
+    .sticky-paper {
+      transition: box-shadow 120ms ease-out, transform 120ms ease-out;
+    }
+    .sticky-paper.is-dragging {
+      box-shadow: 0 24px 48px -12px rgba(25, 28, 27, 0.28);
+      transform: scale(1.015);
+    }
+    .canvas-grid {
+      background-image: radial-gradient(rgba(108, 118, 107, 0.22) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    html.dark .canvas-grid {
+      background-image: radial-gradient(rgba(190, 202, 188, 0.16) 1px, transparent 1px);
+    }
+    textarea.note-editor {
+      resize: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      box-shadow: none !important;
+    }
+    textarea.note-editor:focus, input.note-title-input:focus, input.note-inline-input:focus {
+      outline: none;
+      box-shadow: none !important;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-note-sage selection:text-note-ink">
+  <div class="min-h-screen flex flex-col bg-light-surface dark:bg-dark-surface">
+
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-lowest/90 backdrop-blur-md border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md md:px-gutter-lg py-gutter-sm">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#" class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sticky_note_2</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Mote</span>
+          </a>
+          <button type="button" id="header-plan-pill" onclick="openCheckoutModal('business')" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-note-sage dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-primary dark:text-dark-primary hover:opacity-90 transition-opacity">
+            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span id="header-plan-label">Starter · 4/5 free</span>
+          </button>
+        </div>
+
+        <nav aria-label="Site navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#ai-workspace" onclick="setWorkspaceTab('board')" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">AI Board</a>
+          <a href="#features" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">AI Capabilities</a>
+          <a href="#ai-workspace" onclick="setWorkspaceTab('filesystem')" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">Notes File System</a>
+          <a href="#pricing" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">Pricing</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant transition-colors">
+            <span id="dark-mode-icon" class="material-symbols-outlined text-title-md">dark_mode</span>
+          </button>
+
+          <button type="button" onclick="openOverlay()" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant transition-colors">
+            <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary">layers</span>
+            <span class="font-label text-label-lg">Open live overlay</span>
+          </button>
+
+          <button type="button" id="header-cta-btn" onclick="openCheckoutModal('business')" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md md:px-gutter-lg py-gutter-sm shadow-sm hover:bg-light-primary-container transition-colors">
+            <span id="header-cta-text" class="font-label text-label-lg">Get Business</span>
+          </button>
+
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Open navigation menu" class="md:hidden w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden pt-gutter-sm pb-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant mt-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="#ai-workspace" onclick="toggleMobileMenu(); setWorkspaceTab('board');" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">AI Board &amp; File System</a>
+        <a href="#features" onclick="toggleMobileMenu()" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">AI Capabilities</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">Pricing ($10/mo)</a>
+        <button type="button" onclick="toggleMobileMenu(); openOverlay();" class="text-left px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg text-light-primary dark:text-dark-primary">Open Live Overlay</button>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section with Live Interactive Floating Canvas -->
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-note-sage text-light-primary px-gutter-md py-gutter-xs border border-light-outline-variant w-fit">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-sm">Live 2027 AI Note Intelligence</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Sticky notes that think—floating over every app.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            Drag and edit the sticky notes on the right. Mote&#39;s AI connects related ideas with live links, extracts deadlines &amp; tasks, catches duplicates in real time, and stores Key Notes &amp; Terminal commands.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="openOverlay()" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm shadow-md hover:bg-light-primary-container transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">layers</span>
+              <span class="font-label text-label-lg">Try the live overlay</span>
+            </button>
+            <button type="button" onclick="openComposerModal('standard')" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-lg py-gutter-sm hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant transition-colors">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">add</span>
+              <span class="font-label text-label-lg">New Note</span>
+            </button>
+            <a href="#ai-workspace" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-md py-gutter-sm hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+              <span class="font-label text-label-lg">Explore AI board</span>
+              <span class="material-symbols-outlined text-label-lg">arrow_downward</span>
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">devices</span>
+              <span>Synced across Phone, Computer &amp; Tablet</span>
+            </span>
+            <span id="hero-ai-live-stat" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">AI watching 4 notes</span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase: Live Draggable & Editable Floating Sticky Notes Over Live Apps -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+          <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden">
+            <!-- Mini Interactive Workspace Header -->
+            <div class="px-gutter-md py-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-1">App underneath:</span>
+                <button type="button" data-app-switch="mail" onclick="switchBackgroundApp('mail')" class="app-switch-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-colors">Mail</button>
+                <button type="button" data-app-switch="sheets" onclick="switchBackgroundApp('sheets')" class="app-switch-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-colors">Sheets</button>
+                <button type="button" data-app-switch="terminal" onclick="switchBackgroundApp('terminal')" class="app-switch-btn rounded-full px-gutter-sm py-gutter-xs font-label text-label-sm transition-colors">Code</button>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="openComposerModal('standard')" class="inline-flex items-center gap-1 rounded-full bg-note-sage text-note-ink px-gutter-sm py-gutter-xs font-label text-label-sm border border-light-outline-variant hover:opacity-90">
+                  <span class="material-symbols-outlined text-label-sm">add</span>
+                  <span>Add Note</span>
+                </button>
+                <button type="button" onclick="openOverlay()" title="Expand to full-screen overlay" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-variant">
+                  <span class="material-symbols-outlined text-label-sm">open_in_full</span>
+                  <span class="hidden sm:inline">Expand</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Stage -->
+            <div id="hero-stage" class="relative h-[430px] sm:h-[400px] p-gutter-md overflow-hidden canvas-grid select-none">
+              <!-- Background App Mockup -->
+              <div id="hero-bg-app" class="relative z-0 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm pointer-events-none opacity-95">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Live SVG AI Connections Layer -->
+              <svg id="hero-connections-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+              <!-- Draggable Floating Notes Layer -->
+              <div id="hero-notes-layer" class="absolute inset-0 pointer-events-none z-20">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Live Hint Footer -->
+            <div class="px-gutter-md py-gutter-xs bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span>Drag headers · Edit text · Dashed lines = live AI links</span>
+              <span id="hero-free-meter" class="text-light-primary dark:text-dark-primary tabular-nums">4 / 5 free notes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live AI Board & Auto-Sorted Notes File System -->
+      <section id="ai-workspace" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant dark:border-dark-outline-variant py-section px-gutter-md md:px-gutter-lg">
+        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-primary dark:text-dark-primary">Live AI Workspace</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                AI Board, Duplicate Radar &amp; Notes File System
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-2xl">
+                Every edit you make updates semantic clusters, duplicate match scores, extracted tasks, and auto-sorted folders in real time.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" onclick="openComposerModal('standard')" class="inline-flex items-center gap-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-primary-container transition-colors">
+                <span class="material-symbols-outlined text-label-lg">sticky_note_2</span>
+                <span>+ Sticky Note</span>
+              </button>
+              <button type="button" onclick="openComposerModal('key')" class="inline-flex items-center gap-1 rounded-full bg-note-cream text-note-ink border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-lg hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-label-lg text-light-primary">key</span>
+                <span>+ Key Note</span>
+              </button>
+              <button type="button" onclick="openComposerModal('terminal')" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-light-surface-variant transition-colors">
+                <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary">terminal</span>
+                <span>+ Terminal Note</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Workspace Tabs + Search -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="AI Workspace Views">
+              <button type="button" data-ws-tab="board" onclick="setWorkspaceTab('board')" class="ws-tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-colors">
+                AI Clusters &amp; Duplicates
+              </button>
+              <button type="button" data-ws-tab="tasks" onclick="setWorkspaceTab('tasks')" class="ws-tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-colors">
+                Extracted Tasks (<span id="ws-task-count">0</span>)
+              </button>
+              <button type="button" data-ws-tab="filesystem" onclick="setWorkspaceTab('filesystem')" class="ws-tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-colors">
+                Notes File System (<span id="ws-note-count">0</span>)
+              </button>
+            </div>
+
+            <div class="relative w-full sm:w-64">
+              <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+              <input id="workspace-search" type="search" oninput="renderWorkspacePanel()" placeholder="Filter notes, keys, tasks..." class="w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant pl-9 pr-4 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline" />
+            </div>
+          </div>
+
+          <!-- Dynamic AI Workspace Content -->
+          <div id="workspace-panel-content" class="min-h-[280px]">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Core AI Capabilities -->
+      <section id="features" class="py-section px-gutter-md md:px-gutter-lg">
+        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+          <header class="max-w-2xl flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Every sticky note works behind the scenes.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Capture in one second; let Mote organize, deduplicate, and turn scattered thoughts into momentum.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">layers</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Floats over every app</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Keep tactile paper notes anchored above Mail, spreadsheets, browsers, and code without blocking what&#39;s underneath.
+              </p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">workspaces</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Groups &amp; connects notes</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                AI clusters related notes by project or vendor and draws live links between matching entities and deadlines.
+              </p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">content_copy</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Finds duplicates automatically</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Spots overlapping jots across days and apps with semantic match scores so you can merge clutter in one click.
+              </p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">task_alt</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Creates tasks from jots</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Extracts clear, deadline-aware tasks directly from messy notes while keeping every task linked to its source note.
+              </p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">bolt</span>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Suggests next actions</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Prepares one-click email replies, calendar agenda blocks, and follow-ups based on the context around your note.
+              </p>
+            </article>
+
+            <article id="filesystem" class="h-full rounded-lg bg-note-sage border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">folder_open</span>
+                <h3 class="font-title text-title-lg text-note-ink">Auto-sorted Notes File System</h3>
+                <p class="font-body text-body-md text-note-ink text-pretty">
+                  Files captures into Build, Misc, General, encrypted Key Notes, and Terminal Notes automatically—ready whenever you need them.
+                </p>
+              </div>
+              <a href="#ai-workspace" onclick="setWorkspaceTab('filesystem')" class="w-fit inline-flex items-center gap-1 font-label text-label-lg text-light-primary hover:underline">
+                <span>Browse folders</span>
+                <span class="material-symbols-outlined text-label-lg">arrow_forward</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Specialty Notes Showcase (Interactive Reveal / One-Click Copy) -->
+      <section class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg pt-gutter-md flex flex-col gap-gutter-lg">
+        <header class="max-w-2xl flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-primary dark:text-dark-primary">Specialized Note Types</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            Built for keys, terminal commands, and every device.
+          </h2>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Interactive Key Note Showcase -->
+          <article class="h-full rounded-xl bg-note-cream border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-title text-title-md text-note-ink">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">key</span>
+                  <span>Key Notes</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-primary">Encrypted</span>
+              </div>
+              <p class="font-body text-body-md text-note-ink text-pretty">
+                Store API keys, license keys, and access codes masked by default with one-tap reveal and copy.
+              </p>
+            </div>
+            <div id="showcase-key-box" class="rounded-md bg-light-surface-container-lowest/90 border border-light-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-xs">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <!-- Interactive Terminal Note Showcase -->
+          <article class="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">terminal</span>
+                  <span>Terminal Notes</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bash</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Keep deploy scripts, SSH commands, and rollback snippets floating right beside your editor.
+              </p>
+            </div>
+            <div id="showcase-terminal-box" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-xs">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <!-- Cross-Device Card -->
+          <article class="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">devices</span>
+                  <span>Phone, Computer &amp; Tablet</span>
+                </span>
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Live</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Jot a note on your phone, reveal a key on your tablet, and run a command on your computer seamlessly.
+              </p>
+            </div>
+            <div class="rounded-md bg-note-sage/75 border border-light-outline-variant px-gutter-sm py-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-note-ink">Saved automatically in browser</span>
+              <span class="font-mono text-mono-sm text-light-primary">Synced</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg py-section flex flex-col gap-gutter-xl">
+        <header class="max-w-2xl flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-light-primary dark:text-dark-primary">Simple AI Pricing</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            First 5 notes free. Scale with Business.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Try floating sticky notes across your apps on your first 5 notes free. Upgrade to Business for unlimited notes, full AI synthesis, and cross-app actions.
+          </p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Tier 1: Starter -->
+          <article class="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Starter</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">First 5 notes free</p>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">$0</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">/ first 5 notes</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                  <span>Up to 5 floating sticky notes free</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                  <span>AI grouping &amp; duplicate alerts</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                  <span>Build, Misc &amp; General folders</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="openOverlay()" class="w-full inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-lg py-gutter-sm hover:bg-light-surface-variant transition-colors">
+              <span class="font-label text-label-lg">Start with 5 free notes</span>
+            </button>
+          </article>
+
+          <!-- Tier 2: Business ($10/mo, Highlighted) -->
+          <article class="h-full rounded-xl bg-note-sage border-2 border-light-primary p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-md text-note-ink">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-title text-title-lg text-note-ink">Business</h3>
+                  <p class="font-body text-body-md text-note-ink/75">Full 2027 AI synthesis</p>
+                </div>
+                <span id="business-card-badge" class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Popular</span>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span class="font-display text-display-lg-mobile md:text-display-lg text-note-ink tabular-nums">$10</span>
+                <span class="font-body text-body-md text-note-ink/75">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-note-ink">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Unlimited notes &amp; all-device sync</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Auto-tasks, next-action drafts &amp; links</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>One-click duplicate merge across apps</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Unlimited AI-sorted file folders</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" id="business-checkout-btn" onclick="openCheckoutModal('business')" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm shadow-sm hover:bg-light-primary-container transition-colors">
+              <span class="font-label text-label-lg">Get Business — $10/mo</span>
+            </button>
+          </article>
+
+          <!-- Tier 3: Team Ops ($15/seat) -->
+          <article class="h-full rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Team Ops</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Shared AI note graph</p>
+              </div>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">$15</span>
+                <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">/ seat / mo</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                  <span>Everything in Business</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                  <span>Shared note clusters &amp; task handoffs</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                  <span>Team duplicate detection across Mail &amp; Slack</span>
+                </li>
+              </ul>
+            </div>
+            <button type="button" onclick="openCheckoutModal('team')" class="w-full inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-lg py-gutter-sm hover:bg-light-surface-variant transition-colors">
+              <span class="font-label text-label-lg">Set up Team Ops</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section id="cta" class="max-w-6xl mx-auto px-gutter-md md:px-gutter-lg pb-section">
+        <div id="platforms" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg shadow-sm">
+          <div class="flex flex-col gap-gutter-xs max-w-xl">
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Stop losing thoughts between apps.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Available for macOS, Windows, iPad, iOS, Web, and Android. Start capturing with AI sticky notes today.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" onclick="openOverlay()" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xl py-gutter-sm shadow-sm hover:bg-light-primary-container transition-colors">
+              <span class="font-label text-label-lg">Launch Mote Overlay</span>
+            </button>
+            <a href="#ai-workspace" onclick="setWorkspaceTab('filesystem')" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-lg py-gutter-sm hover:bg-light-surface-variant transition-colors">
+              <span class="font-label text-label-lg">Browse Notes File System</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-md md:px-gutter-lg py-gutter-md">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span>Mote · AI Sticky-Note System</span>
+        <div class="flex items-center gap-gutter-md">
+          <span>Built for macOS, Windows, iPad, iOS, Web &amp; Android</span>
+          <button type="button" onclick="resetDemoData()" class="font-mono text-mono-sm underline hover:text-light-on-surface dark:hover:text-dark-on-surface">Reset demo data</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- FULL-SCREEN LIVE FLOATING OVERLAY WORKSPACE MODAL -->
+  <div id="overlay-modal" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface flex flex-col">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md">layers</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Mote Live Overlay</span>
+          <span id="overlay-plan-badge" class="rounded-full bg-note-sage text-light-primary px-gutter-sm py-0.5 font-mono text-mono-sm">Starter · 4/5 free</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container rounded-full p-1 border border-light-outline-variant dark:border-dark-outline-variant">
+        <button type="button" data-app-switch="mail" onclick="switchBackgroundApp('mail')" class="app-switch-btn rounded-full px-gutter-sm py-1 font-label text-label-sm">Mail</button>
+        <button type="button" data-app-switch="sheets" onclick="switchBackgroundApp('sheets')" class="app-switch-btn rounded-full px-gutter-sm py-1 font-label text-label-sm">Q1 Sheet</button>
+        <button type="button" data-app-switch="terminal" onclick="switchBackgroundApp('terminal')" class="app-switch-btn rounded-full px-gutter-sm py-1 font-label text-label-sm">Terminal &amp; Code</button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <button type="button" onclick="openComposerModal('standard')" class="inline-flex items-center gap-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-label-lg">add</span>
+          <span>Sticky</span>
+        </button>
+        <button type="button" onclick="openComposerModal('key')" class="inline-flex items-center gap-1 rounded-full bg-note-cream text-note-ink border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-label-lg text-light-primary">key</span>
+          <span>Key Note</span>
+        </button>
+        <button type="button" onclick="openComposerModal('terminal')" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-light-surface-variant">
+          <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary">terminal</span>
+          <span>Terminal</span>
+        </button>
+        <button type="button" onclick="autoGroupOverlayNotes()" class="inline-flex items-center gap-1 rounded-full bg-note-sage text-note-ink border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm hover:opacity-90">
+          <span class="material-symbols-outlined text-label-lg text-light-primary">workspaces</span>
+          <span>AI Auto-Group</span>
+        </button>
+        <button type="button" onclick="toggleOverlaySidebar()" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg">auto_awesome</span>
+          <span class="hidden sm:inline">AI Copilot</span>
+        </button>
+        <button type="button" onclick="closeOverlay()" class="inline-flex items-center gap-1 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs font-label text-label-sm hover:opacity-80">
+          <span class="material-symbols-outlined text-label-lg">close</span>
+          <span>Exit</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex-1 flex overflow-hidden relative">
+      <div id="overlay-stage" class="flex-1 relative overflow-hidden canvas-grid p-gutter-lg">
+        <div id="overlay-bg-app" class="relative z-0 max-w-3xl mx-auto mt-gutter-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm pointer-events-none select-none opacity-90">
+        </div>
+        <svg id="overlay-connections-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+        <div id="overlay-notes-layer" class="absolute inset-0 pointer-events-none z-20">
+        </div>
+      </div>
+
+      <aside id="overlay-sidebar" class="w-full sm:w-96 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-l border-light-outline-variant dark:border-dark-outline-variant flex flex-col overflow-hidden z-30">
+        <div class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">auto_awesome</span>
+            <span class="font-title text-title-md">AI Synthesis</span>
+          </div>
+          <button type="button" onclick="toggleOverlaySidebar()" class="sm:hidden text-light-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div id="overlay-sidebar-content" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-md">
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- NEW NOTE COMPOSER MODAL -->
+  <div id="composer-modal" hidden class="fixed inset-0 z-50 bg-note-ink/50 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+        <h3 class="font-headline text-title-lg">Create Mote Note</h3>
+        <button type="button" onclick="closeComposerModal()" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <form id="composer-form" onsubmit="handleCreateNote(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div id="composer-limit-banner" hidden class="rounded-md bg-note-rose border border-light-secondary/30 p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs text-light-secondary font-title text-title-md">
+            <span class="material-symbols-outlined text-title-md">lock</span>
+            <span>Starter 5-note free limit reached</span>
+          </div>
+          <p class="font-body text-body-md text-note-ink">
+            Upgrade to <strong>Business ($10/mo)</strong> for unlimited sticky notes, unlimited AI-sorted folders, and cross-app actions—or merge/delete an existing note.
+          </p>
+          <button type="button" onclick="closeComposerModal(); openCheckoutModal('business');" class="w-fit mt-1 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">
+            Upgrade to Business — $10/mo
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" data-new-type="standard" onclick="setComposerType('standard')" class="composer-type-btn rounded-md border px-gutter-sm py-gutter-sm flex flex-col items-center gap-1 font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md">sticky_note_2</span>
+            <span>Sticky Note</span>
+          </button>
+          <button type="button" data-new-type="key" onclick="setComposerType('key')" class="composer-type-btn rounded-md border px-gutter-sm py-gutter-sm flex flex-col items-center gap-1 font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md">key</span>
+            <span>Key Note</span>
+          </button>
+          <button type="button" data-new-type="terminal" onclick="setComposerType('terminal')" class="composer-type-btn rounded-md border px-gutter-sm py-gutter-sm flex flex-col items-center gap-1 font-label text-label-sm">
+            <span class="material-symbols-outlined text-title-md">terminal</span>
+            <span>Terminal Note</span>
+          </button>
+        </div>
+
+        <div>
+          <label for="new-note-title" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Title</label>
+          <input id="new-note-title" required type="text" placeholder="e.g. Northstar Freight Follow-up" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md" />
+        </div>
+
+        <div id="composer-key-fields" hidden>
+          <label for="new-note-secret" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">API Key / Secret Value (masked by default)</label>
+          <input id="new-note-secret" type="text" placeholder="e.g. sk_live_9834_x7k2" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-sm" />
+        </div>
+
+        <div id="composer-terminal-fields" hidden class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div>
+              <label for="new-note-shell" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Shell</label>
+              <select id="new-note-shell" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-2 py-2 font-mono text-mono-sm">
+                <option value="Bash">Bash</option>
+                <option value="Zsh">Zsh</option>
+                <option value="Docker">Docker</option>
+                <option value="SQL">SQL</option>
+              </select>
+            </div>
+            <div class="col-span-2">
+              <label for="new-note-command" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Command Snippet</label>
+              <input id="new-note-command" type="text" placeholder="e.g. fly deploy --remote-only" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-sm" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="new-note-body" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Note Content (AI will auto-group, find duplicates &amp; extract tasks)</label>
+          <textarea id="new-note-body" rows="3" placeholder="e.g. Email Elena Vance before Friday 4 PM to confirm the $4,280 rate lock." class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-1">Paper:</span>
+            <button type="button" data-new-color="sage" onclick="setComposerColor('sage')" aria-label="Sage paper" class="composer-color-btn w-6 h-6 rounded-full bg-note-sage border-2"></button>
+            <button type="button" data-new-color="cream" onclick="setComposerColor('cream')" aria-label="Cream paper" class="composer-color-btn w-6 h-6 rounded-full bg-note-cream border-2"></button>
+            <button type="button" data-new-color="rose" onclick="setComposerColor('rose')" aria-label="Rose paper" class="composer-color-btn w-6 h-6 rounded-full bg-note-rose border-2"></button>
+          </div>
+          <label class="inline-flex items-center gap-2 font-label text-label-sm cursor-pointer">
+            <input id="new-note-pinned" type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary" />
+            <span>Float over apps immediately</span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" onclick="closeComposerModal()" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" id="composer-submit-btn" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-primary-container transition-colors">
+            Create &amp; Run AI
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- BUSINESS ($10/mo) CHECKOUT FLOW MODAL -->
+  <div id="checkout-modal" hidden class="fixed inset-0 z-50 bg-note-ink/55 backdrop-blur-sm flex items-center justify-center p-gutter-md overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden my-auto">
+      <div class="px-gutter-lg py-gutter-md bg-note-sage border-b border-light-outline-variant flex items-center justify-between text-note-ink">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">sticky_note_2</span>
+          </div>
+          <div>
+            <h3 class="font-headline text-title-lg text-note-ink">Upgrade Mote</h3>
+            <p class="font-body text-body-md text-note-ink/75">Unlock unlimited notes, AI folders &amp; cross-app actions</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full hover:bg-light-surface-container-lowest/60 text-note-ink flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <form id="checkout-form" onsubmit="handleCheckoutSubmit(event)" class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+        <div class="md:col-span-5 flex flex-col gap-gutter-md bg-light-surface-container-low dark:bg-dark-surface-container-high rounded-lg p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Selected Plan</span>
+            <div class="grid grid-cols-2 gap-1 mt-1">
+              <button type="button" data-co-plan="business" onclick="setCheckoutPlan('business')" class="co-plan-btn rounded-sm px-2 py-1.5 font-label text-label-sm border">Business ($10)</button>
+              <button type="button" data-co-plan="team" onclick="setCheckoutPlan('team')" class="co-plan-btn rounded-sm px-2 py-1.5 font-label text-label-sm border">Team ($15/seat)</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Billing Cycle</span>
+            <div class="grid grid-cols-2 gap-1 mt-1">
+              <button type="button" data-co-cycle="monthly" onclick="setCheckoutCycle('monthly')" class="co-cycle-btn rounded-sm px-2 py-1.5 font-label text-label-sm border">Monthly</button>
+              <button type="button" data-co-cycle="annual" onclick="setCheckoutCycle('annual')" class="co-cycle-btn rounded-sm px-2 py-1.5 font-label text-label-sm border">Annual (-20%)</button>
+            </div>
+          </div>
+
+          <div id="checkout-seats-row" hidden class="flex items-center justify-between">
+            <span class="font-label text-label-sm">Team Seats</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="adjustCheckoutSeats(-1)" class="w-7 h-7 rounded-full border border-light-outline-variant flex items-center justify-center">-</button>
+              <span id="checkout-seats-val" class="font-mono text-mono-sm tabular-nums w-5 text-center">3</span>
+              <button type="button" onclick="adjustCheckoutSeats(1)" class="w-7 h-7 rounded-full border border-light-outline-variant flex items-center justify-center">+</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="co-promo" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">Promo code <span class="font-mono">(try MOTE20)</span></label>
+            <div class="flex gap-1">
+              <input id="co-promo" type="text" placeholder="MOTE20" class="w-full rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-2.5 py-1.5 font-mono text-mono-sm uppercase" />
+              <button type="button" onclick="applyPromoCode()" class="rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant px-2.5 py-1.5 font-label text-label-sm hover:bg-light-surface-variant">Apply</button>
+            </div>
+            <p id="co-promo-msg" class="font-mono text-mono-sm mt-1"></p>
+          </div>
+
+          <div class="mt-auto pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+            <div class="flex justify-between font-body text-body-md">
+              <span id="co-summary-desc">Business Monthly</span>
+              <span id="co-subtotal" class="font-mono tabular-nums">$10.00</span>
+            </div>
+            <div id="co-discount-row" hidden class="flex justify-between font-body text-body-md text-light-primary dark:text-dark-primary">
+              <span>Discount</span>
+              <span id="co-discount-val" class="font-mono tabular-nums">-$2.00</span>
+            </div>
+            <div class="flex justify-between font-title text-title-lg pt-1">
+              <span>Total due today</span>
+              <span id="co-total" class="font-mono tabular-nums text-light-primary dark:text-dark-primary">$10.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col gap-gutter-sm">
+          <div>
+            <label for="co-email" class="block font-label text-label-sm mb-1">Work Email</label>
+            <input id="co-email" type="email" required placeholder="elena@northstarfreight.com" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md" />
+          </div>
+
+          <div>
+            <label for="co-name" class="block font-label text-label-sm mb-1">Cardholder Name</label>
+            <input id="co-name" type="text" required placeholder="Elena Vance" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-body text-body-md" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="co-card" class="font-label text-label-sm">Card Number</label>
+              <span id="co-card-brand" class="font-mono text-mono-sm text-light-on-surface-variant">VISA / MC</span>
+            </div>
+            <input id="co-card" type="text" inputmode="numeric" maxlength="19" required placeholder="4242 4242 4242 4242" oninput="formatCardNumber(this)" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-sm" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div>
+              <label for="co-exp" class="block font-label text-label-sm mb-1">Expiry</label>
+              <input id="co-exp" type="text" inputmode="numeric" maxlength="5" required placeholder="08/29" oninput="formatExpiry(this)" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-sm" />
+            </div>
+            <div>
+              <label for="co-cvc" class="block font-label text-label-sm mb-1">CVC</label>
+              <input id="co-cvc" type="text" inputmode="numeric" maxlength="4" required placeholder="424" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-sm" />
+            </div>
+            <div>
+              <label for="co-zip" class="block font-label text-label-sm mb-1">ZIP</label>
+              <input id="co-zip" type="text" maxlength="10" required placeholder="10001" class="w-full rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant px-3 py-2 font-mono text-mono-sm" />
+            </div>
+          </div>
+
+          <p id="co-error" hidden class="font-label text-label-sm text-light-error bg-light-error-container px-3 py-2 rounded-sm"></p>
+
+          <button type="submit" id="co-submit-btn" class="mt-gutter-sm w-full rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-lg font-label text-label-lg shadow-sm hover:bg-light-primary-container transition-colors flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-title-md">lock</span>
+            <span id="co-submit-text">Pay $10.00 &amp; Activate Business</span>
+          </button>
+
+          <p class="font-mono text-mono-sm text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Secure checkout by Stripe · Cancel anytime · Team plan: contact fredsaylor459@gmail.com
+          </p>
+        </div>
+      </form>
+
+      <div id="checkout-success" hidden class="p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-14 h-14 rounded-full bg-note-sage text-light-primary flex items-center justify-center border border-light-primary">
+          <span class="material-symbols-outlined text-headline-lg">check_circle</span>
+        </div>
+        <h3 class="font-headline text-headline-md">Welcome to Mote <span id="co-success-plan">Business</span>!</h3>
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+          Unlimited floating sticky notes, AI note synthesis, and unlimited file system folders are now active for <strong id="co-success-email">you</strong>.
+        </p>
+        <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant px-gutter-lg py-gutter-sm font-mono text-mono-sm">
+          Receipt #<span id="co-receipt-id">MOTE-8421</span> · Paid <span id="co-receipt-total">$10.00</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-sm">
+          <button type="button" onclick="closeCheckoutModal(); openOverlay();" class="rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg hover:bg-light-primary-container">
+            Launch Unlimited Overlay
+          </button>
+          <button type="button" onclick="closeCheckoutModal()" class="rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-lg">
+            Back to Workspace
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEXT-ACTION AI DRAFT MODAL -->
+  <div id="action-modal" hidden class="fixed inset-0 z-50 bg-note-ink/50 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl overflow-hidden">
+      <div class="px-gutter-lg py-gutter-md bg-note-sage border-b border-light-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-gutter-xs text-note-ink">
+          <span class="material-symbols-outlined text-title-md text-light-primary">bolt</span>
+          <h3 id="action-modal-title" class="font-title text-title-lg">AI Suggested Next Action</h3>
+        </div>
+        <button type="button" onclick="closeActionModal()" class="w-8 h-8 rounded-full hover:bg-light-surface-container-lowest/60 text-note-ink flex items-center justify-center">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <p id="action-modal-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+        <textarea id="action-modal-draft" rows="6" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md font-body text-body-md"></textarea>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="closeActionModal()" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-lg text-light-on-surface-variant">Close</button>
+          <button type="button" onclick="copyActionDraft()" class="inline-flex items-center gap-1 rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-label-lg">content_copy</span>
+            <span>Copy &amp; Mark Done</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = 'mote_live_webapp_v2';
+    const FREE_NOTE_LIMIT = 5;
+
+    const DEFAULT_STATE = {
+      plan: 'starter',
+      darkMode: false,
+      activeBgApp: 'mail',
+      activeWsTab: 'board',
+      activeFolder: 'All',
+      overlayOpen: false,
+      overlaySidebarOpen: true,
+      zCounter: 30,
+      revealedKeyIds: {},
+      completedTaskKeys: {},
+      notes: [
+        {
+          id: 'n1',
+          type: 'standard',
+          title: 'Northstar Rate Lock',
+          body: 'Lock $4,280/container rate with Elena Vance before Friday 4 PM. Send signed addendum today.',
+          color: 'sage',
+          pinned: true,
+          heroPos: { x: 14, y: 158 },
+          overlayPos: { x: 48, y: 84 },
+          z: 21,
+          updatedAt: Date.now() - 120000
+        },
+        {
+          id: 'n2',
+          type: 'standard',
+          title: 'Freight Renewal Memo',
+          body: 'Sign Northstar freight addendum with Elena before Friday 4 PM ($4,280/container rate).',
+          color: 'rose',
+          pinned: true,
+          heroPos: { x: 266, y: 174 },
+          overlayPos: { x: 372, y: 112 },
+          z: 22,
+          updatedAt: Date.now() - 300000
+        },
+        {
+          id: 'n3',
+          type: 'key',
+          title: 'Northstar EDI Key',
+          secret: 'sk_live_mote_8821_9a4c',
+          body: 'Production webhook secret for Northstar EDI sync. Rotate API key before Q2.',
+          color: 'cream',
+          pinned: false,
+          heroPos: { x: 84, y: 92 },
+          overlayPos: { x: 64, y: 340 },
+          z: 19,
+          updatedAt: Date.now() - 900000
+        },
+        {
+          id: 'n4',
+          type: 'terminal',
+          title: 'Deploy Production Worker',
+          shell: 'Bash',
+          command: 'fly deploy --remote-only --app mote-edge',
+          body: 'Run deploy script after merging Northstar webhook schema fix.',
+          color: 'sage',
+          pinned: false,
+          heroPos: { x: 180, y: 82 },
+          overlayPos: { x: 380, y: 340 },
+          z: 20,
+          updatedAt: Date.now() - 1800000
+        }
+      ]
+    };
+
+    let state = loadState();
+    let aiAnalysis = { folders: {}, clusters: [], duplicates: [], tasks: [], links: {}, nextActions: {} };
+
+    let checkoutState = {
+      plan: 'business',
+      cycle: 'monthly',
+      seats: 3,
+      discountPct: 0,
+      promoApplied: ''
+    };
+
+    let composerState = {
+      type: 'standard',
+      color: 'sage'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          overlayOpen: false
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch { /* ignore */ }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = structuredClone(DEFAULT_STATE);
+      applyDarkMode();
+      recomputeAndRenderAll();
+      showToast('Demo workspace restored to initial 4 notes.', 'info');
+    }
+
+    const STOPWORDS = new Set([
+      'the', 'a', 'an', 'to', 'with', 'before', 'after', 'for', 'of', 'in', 'on', 'at',
+      'is', 'are', 'was', 'were', 'be', 'been', 'and', 'or', 'but', 'if', 'we', 'you',
+      'can', 'will', 'this', 'that', 'these', 'those', 'by', 'from', 'as', 'it', 'its',
+      'into', 'about', 'over', 'every', 'all', 'note', 'notes', 'per', 'via'
+    ]);
+
+    const ACTION_VERBS = [
+      'lock', 'sign', 'send', 'email', 'call', 'review', 'deploy', 'run', 'rotate',
+      'fix', 'update', 'schedule', 'pay', 'create', 'check', 'follow up', 'prepare',
+      'verify', 'submit', 'merge', 'add', 'remove', 'test', 'configure', 'share',
+      'confirm', 'draft', 'book', 'renew', 'ship', 'refactor', 'backup'
+    ];
+
+    function normalizeTokens(text) {
+      return (text || '')
+        .toLowerCase()
+        .replace(/[^\w$@#.-]+/g, ' ')
+        .split(/\s+/)
+        .map(t => t.replace(/^[^a-z0-9$]+|[^a-z0-9]+$/g, ''))
+        .filter(t => t.length > 1 && !STOPWORDS.has(t));
+    }
+
+    function getTrigrams(text) {
+      const clean = (text || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      const map = new Map();
+      if (clean.length < 3) return map;
+      for (let i = 0; i <= clean.length - 3; i++) {
+        const g = clean.slice(i, i + 3);
+        map.set(g, (map.get(g) || 0) + 1);
+      }
+      return map;
+    }
+
+    function cosineTrigramSim(a, b) {
+      const ma = getTrigrams(a);
+      const mb = getTrigrams(b);
+      if (ma.size === 0 || mb.size === 0) return 0;
+      let dot = 0, magA = 0, magB = 0;
+      for (const [k, va] of ma.entries()) {
+        magA += va * va;
+        if (mb.has(k)) dot += va * mb.get(k);
+      }
+      for (const vb of mb.values()) magB += vb * vb;
+      return dot / (Math.sqrt(magA) * Math.sqrt(magB));
+    }
+
+    function tokenJaccardSim(tokA, tokB) {
+      const sa = new Set(tokA);
+      const sb = new Set(tokB);
+      if (sa.size === 0 || sb.size === 0) return 0;
+      let inter = 0;
+      for (const t of sa) {
+        if (sb.has(t)) inter++;
+        else {
+          for (const u of sb) {
+            if (t.length >= 4 && u.length >= 4 && (t.startsWith(u) || u.startsWith(t))) {
+              inter += 0.75;
+              break;
+            }
+          }
+        }
+      }
+      const union = sa.size + sb.size - inter;
+      return union > 0 ? inter / union : 0;
+    }
+
+    function classifyFolder(note) {
+      if (note.type === 'key') return 'Key Notes';
+      if (note.type === 'terminal') return 'Terminal Notes';
+      const txt = `${note.title} ${note.body}`.toLowerCase();
+      const buildScore = (txt.match(/\b(deploy|api|bug|code|build|fix|release|endpoint|webhook|server|schema|test|ui|app|docker|fly|git|script|ssh|worker|token|repo)\b/g) || []).length;
+      const miscScore = (txt.match(/\b(lunch|coffee|flight|hotel|grocery|idea|book|gift|weekend|dinner|personal|travel|gym)\b/g) || []).length;
+      if (buildScore > miscScore && buildScore >= 1) return 'Build';
+      if (miscScore > buildScore && miscScore >= 1) return 'Misc';
+      return 'General';
+    }
+
+    function extractEntities(note) {
+      const text = `${note.title} ${note.body}`;
+      const entities = new Set();
+      (text.match(/\$[\d,]+(?:\.\d+)?(?:\/[a-z]+)?/gi) || []).forEach(m => entities.add(m));
+      (text.match(/\b(?:before|by)\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|EOD|today|tomorrow)(?:\s+\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)?/gi) || []).forEach(m => entities.add(m.trim()));
+      (text.match(/\b[A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,})?\b/g) || []).forEach(m => {
+        if (!STOPWORDS.has(m.toLowerCase()) && !ACTION_VERBS.includes(m.toLowerCase())) {
+          entities.add(m);
+        }
+      });
+      return Array.from(entities).slice(0, 5);
+    }
+
+    function extractTasksFromNote(note) {
+      const raw = `${note.body || ''}`;
+      const lines = raw.split(/[\n;.]+/).map(s => s.trim()).filter(Boolean);
+      const tasks = [];
+
+      for (const line of lines) {
+        let clean = line.replace(/^[-*•]\s*(\[\s*[x ]?\s*\])?\s*/i, '').replace(/^(TODO|TASK|ACTION)\s*:\s*/i, '').trim();
+        if (clean.length < 5) continue;
+
+        const lower = clean.toLowerCase();
+        const isExplicit = /^[-*•]\s*\[|^(TODO|TASK|ACTION)\s*:/i.test(line);
+        const startsWithVerb = ACTION_VERBS.some(v => lower === v || lower.startsWith(v + ' '));
+        const containsModalAction = /\b(need to|must|should|remember to|make sure to|don't forget to)\b/i.test(lower);
+
+        if (isExplicit || startsWithVerb || containsModalAction) {
+          const deadlineMatch = clean.match(/\b((?:before|by)\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|EOD|today|tomorrow|Q[1-4])(?:\s+\d{1,2}(?::\d{2})?\s*(?:AM|PM)?)?|today|tomorrow|asap|EOD)\b/i);
+          const taskKey = `${note.id}::${clean.toLowerCase().slice(0, 48)}`;
+          tasks.push({
+            key: taskKey,
+            noteId: note.id,
+            noteTitle: note.title || 'Untitled Note',
+            text: clean.charAt(0).toUpperCase() + clean.slice(1),
+            deadline: deadlineMatch ? deadlineMatch[0] : null,
+            done: Boolean(state.completedTaskKeys[taskKey])
+          });
+        }
+      }
+      return tasks;
+    }
+
+    function generateNextActions(note, extractedTasks) {
+      const text = `${note.title} ${note.body}`.toLowerCase();
+      const actions = [];
+
+      if (note.type === 'key') {
+        actions.push({ type: 'copy-key', label: 'Copy key securely', icon: 'key', noteId: note.id });
+      }
+      if (note.type === 'terminal') {
+        actions.push({ type: 'copy-cmd', label: 'Copy command', icon: 'terminal', noteId: note.id });
+      }
+
+      if (/\b(email|send|reply|elena|sign|addendum|follow up|rate|confirm)\b/.test(text)) {
+        const entities = extractEntities(note);
+        const recipient = entities.find(e => /^[A-Z][a-z]+\s+[A-Z][a-z]+$/.test(e)) || 'Team';
+        actions.push({
+          type: 'draft-email',
+          label: `Draft email to ${recipient}`,
+          icon: 'mail',
+          noteId: note.id,
+          title: `Email Draft: ${note.title}`,
+          subtitle: 'AI composed this follow-up directly from your sticky note and surrounding app context.',
+          draft: `Hi ${recipient.split(' ')[0]},\n\nFollowing up on "${note.title}" — we're ready to proceed.\n\nNext steps from my notes:\n${extractedTasks.map(t => '• ' + t.text).join('\n') || '• ' + note.body}\n\nBest,\nMote Workspace`
+        });
+      }
+
+      if (/\b(friday|monday|tuesday|wednesday|thursday|pm|am|schedule|meeting|q1|q2|rotate|before)\b/.test(text)) {
+        actions.push({
+          type: 'calendar',
+          label: 'Schedule reminder block',
+          icon: 'event',
+          noteId: note.id,
+          title: `Calendar Block: ${note.title}`,
+          subtitle: 'Suggested 20-minute focus block with source note attached.',
+          draft: `Event: ${note.title}\nWhen: Before upcoming deadline mentioned in note\nNotes:\n${note.body}\n\nChecklist:\n${extractedTasks.map(t => '[ ] ' + t.text).join('\n') || '[ ] Review note'}`
+        });
+      }
+
+      return actions;
+    }
+
+    function runAIEngine() {
+      const notes = state.notes;
+      const folders = {};
+      const tokenMap = {};
+      const tasks = [];
+      const nextActions = {};
+      const links = {};
+
+      for (const note of notes) {
+        folders[note.id] = classifyFolder(note);
+        tokenMap[note.id] = normalizeTokens(`${note.title} ${note.body} ${note.command || ''}`);
+        const noteTasks = extractTasksFromNote(note);
+        tasks.push(...noteTasks);
+        nextActions[note.id] = generateNextActions(note, noteTasks);
+        links[note.id] = [];
+      }
+
+      const duplicates = [];
+      const adj = {};
+      notes.forEach(n => adj[n.id] = new Set());
+
+      for (let i = 0; i < notes.length; i++) {
+        for (let j = i + 1; j < notes.length; j++) {
+          const a = notes[i];
+          const b = notes[j];
+          const textA = `${a.title} ${a.body} ${a.command || ''}`;
+          const textB = `${b.title} ${b.body} ${b.command || ''}`;
+
+          const jac = tokenJaccardSim(tokenMap[a.id], tokenMap[b.id]);
+          const tri = cosineTrigramSim(textA, textB);
+          const score = Math.min(99, Math.round((0.62 * jac + 0.38 * tri) * 100));
+
+          const shared = tokenMap[a.id].filter(t => tokenMap[b.id].includes(t));
+          const uniqueShared = Array.from(new Set(shared));
+
+          if (uniqueShared.length >= 2 || score >= 30) {
+            adj[a.id].add(b.id);
+            adj[b.id].add(a.id);
+            links[a.id].push({ targetId: b.id, shared: uniqueShared.slice(0, 4), score });
+            links[b.id].push({ targetId: a.id, shared: uniqueShared.slice(0, 4), score });
+          }
+
+          if (score >= 45 && a.type === b.type) {
+            duplicates.push({
+              id: `${a.id}_${b.id}`,
+              primaryId: a.updatedAt >= b.updatedAt ? a.id : b.id,
+              duplicateId: a.updatedAt >= b.updatedAt ? b.id : a.id,
+              score,
+              shared: uniqueShared.slice(0, 4)
+            });
+          }
+        }
+      }
+
+      const visited = new Set();
+      const clusters = [];
+      for (const note of notes) {
+        if (visited.has(note.id)) continue;
+        const queue = [note.id];
+        const compIds = [];
+        visited.add(note.id);
+        while (queue.length > 0) {
+          const curr = queue.shift();
+          compIds.push(curr);
+          for (const nbr of adj[curr]) {
+            if (!visited.has(nbr)) {
+              visited.add(nbr);
+              queue.push(nbr);
+            }
+          }
+        }
+        const compNotes = compIds.map(id => notes.find(n => n.id === id)).filter(Boolean);
+        const termFreq = {};
+        compNotes.forEach(n => {
+          Array.from(new Set(tokenMap[n.id])).forEach(t => {
+            termFreq[t] = (termFreq[t] || 0) + 1;
+          });
+        });
+        const topTerms = Object.entries(termFreq)
+          .sort((x, y) => y[1] - x[1])
+          .slice(0, 2)
+          .map(([w]) => w.charAt(0).toUpperCase() + w.slice(1));
+
+        const clusterName = compNotes.length > 1
+          ? `${topTerms.join(' · ')} Cluster`
+          : `${folders[compNotes[0].id]} Standalone`;
+
+        clusters.push({
+          id: `cluster_${compIds.join('_')}`,
+          name: clusterName,
+          noteIds: compIds,
+          sharedTerms: topTerms
+        });
+      }
+
+      aiAnalysis = { folders, clusters, duplicates, tasks, links, nextActions };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function maskSecret(secret) {
+      const s = String(secret || '');
+      if (s.length <= 6) return '••••••';
+      return `${s.slice(0, 8)}••••${s.slice(-4)}`;
+    }
+
+    function formatRelTime(ts) {
+      const diffSec = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return 'just now';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
+      return `${Math.floor(diffSec / 86400)}d ago`;
+    }
+
+    function noteHeaderBg(color) {
+      if (color === 'rose') return 'bg-note-rose/90';
+      if (color === 'cream') return 'bg-note-cream/95';
+      return 'bg-note-sage/90';
+    }
+
+    async function copyText(text, label = 'Copied to clipboard') {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast(label, 'success');
+    }
+
+    function copyNoteSecret(noteId) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (note) copyText(note.secret || '', 'API key copied to clipboard');
+    }
+
+    function copyNoteCommand(noteId) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (note) copyText(note.command || '', 'Terminal command copied');
+    }
+
+    function showToast(message, variant = 'success', undoCallback = null) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const tone = variant === 'error'
+        ? 'bg-light-error text-light-on-error'
+        : variant === 'info'
+          ? 'bg-light-inverse-surface text-light-inverse-on-surface'
+          : 'bg-light-primary text-light-on-primary';
+
+      toast.className = `pointer-events-auto rounded-full ${tone} px-gutter-md py-gutter-sm shadow-lg flex items-center gap-gutter-sm font-label text-label-sm transition-all`;
+      toast.innerHTML = `
+        <span class="material-symbols-outlined text-label-lg">${variant === 'error' ? 'error' : variant === 'info' ? 'info' : 'check_circle'}</span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      if (undoCallback) {
+        const undoBtn = document.createElement('button');
+        undoBtn.type = 'button';
+        undoBtn.className = 'ml-1 underline font-bold';
+        undoBtn.textContent = 'Undo';
+        undoBtn.onclick = () => {
+          undoCallback();
+          toast.remove();
+        };
+        toast.appendChild(undoBtn);
+      }
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 220);
+      }, undoCallback ? 5500 : 3000);
+    }
+
+    function getDuplicateForNote(noteId) {
+      return aiAnalysis.duplicates.find(d => d.primaryId === noteId || d.duplicateId === noteId) || null;
+    }
+
+    function isFreeLimitReached() {
+      return state.plan === 'starter' && state.notes.length >= FREE_NOTE_LIMIT;
+    }
+
+    function renderBgAppHtml(compact = false) {
+      if (state.activeBgApp === 'sheets') {
+        return `
+          <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-lg text-light-primary">table_chart</span>
+              <span class="font-title text-label-lg">Q1_Freight_Rates.xlsx</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Auto-saved</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1 font-mono text-mono-sm pt-1">
+            <div class="p-1.5 bg-light-surface-container dark:bg-dark-surface-container-high rounded-sm font-semibold">Carrier</div>
+            <div class="p-1.5 bg-light-surface-container dark:bg-dark-surface-container-high rounded-sm font-semibold">Rate</div>
+            <div class="p-1.5 bg-light-surface-container dark:bg-dark-surface-container-high rounded-sm font-semibold">Deadline</div>
+            <div class="p-1.5 bg-light-surface-container dark:bg-dark-surface-container-high rounded-sm font-semibold">Status</div>
+            <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm">Northstar</div>
+            <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm tabular-nums">$4,280</div>
+            <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm">Fri 4 PM</div>
+            <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm text-light-secondary">Pending</div>
+            ${compact ? '' : `
+              <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm">Pacific Line</div>
+              <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm tabular-nums">$4,610</div>
+              <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm">Next Tue</div>
+              <div class="p-1.5 bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm text-light-primary">Quoted</div>
+            `}
+          </div>
+        `;
+      }
+      if (state.activeBgApp === 'terminal') {
+        return `
+          <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-label-lg text-light-primary">code</span>
+              <span class="font-mono text-label-lg">mote-edge / webhook.ts</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-primary">main · clean</span>
+          </div>
+          <pre class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant overflow-hidden leading-relaxed">export async function verifyNorthstarEDI(req: Request) {
+  const sig = req.headers.get("x-northstar-key");
+  // Mote floating Key &amp; Terminal notes stay pinned here
+  return sig ? Response.json({ ok: true }) : new Response("401", { status: 401 });
+}</pre>
+        `;
+      }
+      return `
+        <div class="flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant">mail</span>
+            <span class="font-title text-label-lg">Inbox — Elena Vance</span>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">10:42 AM</span>
+        </div>
+        <p class="font-title text-title-md">Re: Northstar Freight Q1 Rate Lock</p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          We can hold the $4,280/container rate through Friday 4 PM EST if the signed addendum arrives today.
+        </p>
+        <div class="grid grid-cols-3 gap-gutter-xs pt-gutter-xs font-mono text-mono-sm text-light-on-surface-variant">
+          <div class="p-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm">Northstar</div>
+          <div class="p-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm tabular-nums">$42,800</div>
+          <div class="p-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container rounded-sm text-light-secondary">Pending</div>
+        </div>
+      `;
+    }
+
+    function switchBackgroundApp(app) {
+      state.activeBgApp = app;
+      saveState();
+      renderBackgroundApps();
+    }
+
+    function renderBackgroundApps() {
+      const heroBg = document.getElementById('hero-bg-app');
+      const overlayBg = document.getElementById('overlay-bg-app');
+      if (heroBg) heroBg.innerHTML = renderBgAppHtml(true);
+      if (overlayBg) overlayBg.innerHTML = renderBgAppHtml(false);
+
+      document.querySelectorAll('.app-switch-btn').forEach(btn => {
+        const active = btn.dataset.appSwitch === state.activeBgApp;
+        btn.className = `app-switch-btn rounded-full px-gutter-sm py-1 font-label text-label-sm transition-colors ${
+          active
+            ? 'bg-light-primary text-light-on-primary'
+            : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high'
+        }`;
+      });
+    }
+
+    function createFloatingNoteElement(note, surface, stageWidth, stageHeight) {
+      const cardW = surface === 'hero' ? (window.innerWidth < 640 ? 228 : 258) : 286;
+      const approxH = 185;
+      const rawPos = surface === 'hero' ? (note.heroPos || { x: 16, y: 120 }) : (note.overlayPos || { x: 64, y: 80 });
+      const clampedX = stageWidth > cardW ? Math.max(8, Math.min(stageWidth - cardW - 8, rawPos.x)) : 8;
+      const clampedY = stageHeight > approxH ? Math.max(8, Math.min(stageHeight - approxH, rawPos.y)) : 8;
+
+      const dup = getDuplicateForNote(note.id);
+      const noteTasks = aiAnalysis.tasks.filter(t => t.noteId === note.id);
+      const isRevealed = Boolean(state.revealedKeyIds[note.id]);
+      const folder = aiAnalysis.folders[note.id] || 'General';
+
+      const card = document.createElement('article');
+      card.dataset.noteId = note.id;
+      card.dataset.surface = surface;
+      card.style.left = `${clampedX}px`;
+      card.style.top = `${clampedY}px`;
+      card.style.width = `${cardW}px`;
+      card.style.zIndex = String(note.z || 20);
+      card.className = 'sticky-paper pointer-events-auto absolute rounded-sm bg-light-surface-container-lowest/85 backdrop-blur-md border border-light-outline-variant shadow-xl overflow-hidden flex flex-col text-note-ink';
+
+      const header = document.createElement('div');
+      header.className = `note-drag-handle ${noteHeaderBg(note.color)} px-gutter-sm py-gutter-xs border-b border-light-outline-variant flex items-center justify-between gap-1`;
+      header.innerHTML = `
+        <div class="flex items-center gap-1 min-w-0 flex-1">
+          <span class="material-symbols-outlined text-label-sm text-light-on-surface-variant shrink-0">drag_indicator</span>
+          <input
+            type="text"
+            value="${escapeHtml(note.title)}"
+            aria-label="Note title"
+            data-field="title"
+            class="note-title-input w-full bg-transparent border-0 p-0 font-title text-title-md text-note-ink truncate"
+          />
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          ${dup ? `<span data-dup-badge class="font-mono text-mono-sm text-light-secondary font-semibold tabular-nums">${dup.score}% dup</span>` : `<span data-dup-badge class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(folder)}</span>`}
+          <button type="button" onclick="togglePinNote('${note.id}')" title="Unpin from overlay" class="w-5 h-5 rounded-full hover:bg-note-ink/10 flex items-center justify-center text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-label-sm">close</span>
+          </button>
+        </div>
+      `;
+
+      const titleInput = header.querySelector('input[data-field="title"]');
+      titleInput.addEventListener('pointerdown', e => e.stopPropagation());
+      titleInput.addEventListener('input', e => handleLiveNoteEdit(note.id, 'title', e.target.value, card));
+      header.querySelector('button').addEventListener('pointerdown', e => e.stopPropagation());
+
+      attachPointerDrag(header, card, note.id, surface);
+
+      const bodyWrap = document.createElement('div');
+      bodyWrap.className = 'p-gutter-sm flex flex-col gap-gutter-xs';
+
+      if (note.type === 'key') {
+        const keyRow = document.createElement('div');
+        keyRow.className = 'rounded-sm bg-light-surface-container-low border border-light-outline-variant px-2 py-1 flex items-center justify-between gap-1';
+        if (isRevealed) {
+          keyRow.innerHTML = `
+            <input type="text" value="${escapeHtml(note.secret || '')}" aria-label="Secret key value" data-field="secret" class="note-inline-input w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-note-ink" />
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleRevealKey('${note.id}')" class="rounded-full px-1.5 py-0.5 text-label-sm font-label bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-variant">Hide</button>
+              <button type="button" onclick="copyNoteSecret('${note.id}')" class="rounded-full px-2 py-0.5 text-label-sm font-label bg-light-primary text-light-on-primary hover:bg-light-primary-container">Copy</button>
+            </div>
+          `;
+          const secInput = keyRow.querySelector('input[data-field="secret"]');
+          secInput.addEventListener('pointerdown', e => e.stopPropagation());
+          secInput.addEventListener('input', e => handleLiveNoteEdit(note.id, 'secret', e.target.value, card));
+        } else {
+          keyRow.innerHTML = `
+            <code class="font-mono text-mono-sm text-note-ink truncate">${escapeHtml(maskSecret(note.secret))}</code>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="toggleRevealKey('${note.id}')" class="rounded-full px-1.5 py-0.5 text-label-sm font-label bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-variant">Reveal</button>
+              <button type="button" onclick="copyNoteSecret('${note.id}')" class="rounded-full px-2 py-0.5 text-label-sm font-label bg-light-primary text-light-on-primary hover:bg-light-primary-container">Copy</button>
+            </div>
+          `;
+        }
+        bodyWrap.appendChild(keyRow);
+      }
+
+      if (note.type === 'terminal') {
+        const cmdRow = document.createElement('div');
+        cmdRow.className = 'rounded-sm bg-note-ink text-light-surface-container-lowest px-2 py-1.5 flex items-center justify-between gap-1';
+        cmdRow.innerHTML = `
+          <span class="font-mono text-mono-sm text-dark-primary shrink-0">$</span>
+          <input type="text" value="${escapeHtml(note.command || '')}" aria-label="Terminal command" data-field="command" class="note-inline-input w-full bg-transparent border-0 p-0 font-mono text-mono-sm text-light-surface-container-lowest" />
+          <button type="button" onclick="copyNoteCommand('${note.id}')" class="shrink-0 rounded-full px-2 py-0.5 text-label-sm font-label bg-light-primary text-light-on-primary hover:bg-light-primary-container">Copy</button>
+        `;
+        const cmdInput = cmdRow.querySelector('input[data-field="command"]');
+        cmdInput.addEventListener('pointerdown', e => e.stopPropagation());
+        cmdInput.addEventListener('input', e => handleLiveNoteEdit(note.id, 'command', e.target.value, card));
+        bodyWrap.appendChild(cmdRow);
+      }
+
+      const textarea = document.createElement('textarea');
+      textarea.rows = surface === 'hero' ? 2 : 3;
+      textarea.value = note.body || '';
+      textarea.setAttribute('aria-label', 'Note content');
+      textarea.className = 'note-editor w-full font-body text-body-md text-note-ink leading-snug';
+      textarea.addEventListener('pointerdown', e => e.stopPropagation());
+      textarea.addEventListener('input', e => handleLiveNoteEdit(note.id, 'body', e.target.value, card));
+      bodyWrap.appendChild(textarea);
+
+      const footer = document.createElement('div');
+      footer.dataset.noteFooter = 'true';
+      footer.className = 'flex items-center justify-between gap-1 pt-1 border-t border-light-outline-variant/60';
+      footer.innerHTML = buildNoteFooterHtml(note, dup, noteTasks);
+      bodyWrap.appendChild(footer);
+
+      card.appendChild(header);
+      card.appendChild(bodyWrap);
+      return card;
+    }
+
+    function buildNoteFooterHtml(note, dup, noteTasks) {
+      let actionPill = '';
+      if (dup) {
+        actionPill = `
+          <button type="button" onclick="mergeDuplicatePair('${dup.id}')" class="rounded-full bg-light-secondary text-light-on-secondary px-2 py-0.5 font-label text-label-sm hover:opacity-90">
+            Merge duplicate
+          </button>
+        `;
+      } else if (noteTasks.length > 0) {
+        actionPill = `
+          <button type="button" onclick="promoteNoteTasks('${note.id}')" class="rounded-full bg-light-primary text-light-on-primary px-2 py-0.5 font-label text-label-sm hover:bg-light-primary-container">
+            Create ${noteTasks.length} task${noteTasks.length > 1 ? 's' : ''}
+          </button>
+        `;
+      } else {
+        const actions = aiAnalysis.nextActions[note.id] || [];
+        if (actions.length > 0 && actions[0].type !== 'copy-key' && actions[0].type !== 'copy-cmd') {
+          actionPill = `
+            <button type="button" onclick="triggerNextAction('${note.id}', 0)" class="rounded-full bg-light-surface-container-low border border-light-outline-variant text-note-ink px-2 py-0.5 font-label text-label-sm hover:bg-light-surface-variant truncate max-w-[140px]">
+              ${escapeHtml(actions[0].label)}
+            </button>
+          `;
+        } else {
+          actionPill = `<span class="font-mono text-mono-sm text-light-on-surface-variant">${formatRelTime(note.updatedAt)}</span>`;
+        }
+      }
+
+      return `
+        ${actionPill}
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="setNoteColor('${note.id}', 'sage')" aria-label="Sage" class="w-3.5 h-3.5 rounded-full bg-note-sage border ${note.color === 'sage' ? 'border-note-ink' : 'border-light-outline-variant'}"></button>
+          <button type="button" onclick="setNoteColor('${note.id}', 'cream')" aria-label="Cream" class="w-3.5 h-3.5 rounded-full bg-note-cream border ${note.color === 'cream' ? 'border-note-ink' : 'border-light-outline-variant'}"></button>
+          <button type="button" onclick="setNoteColor('${note.id}', 'rose')" aria-label="Rose" class="w-3.5 h-3.5 rounded-full bg-note-rose border ${note.color === 'rose' ? 'border-note-ink' : 'border-light-outline-variant'}"></button>
+        </div>
+      `;
+    }
+
+    function drawConnectionLines(surface) {
+      const svg = document.getElementById(surface === 'hero' ? 'hero-connections-svg' : 'overlay-connections-svg');
+      const layer = document.getElementById(surface === 'hero' ? 'hero-notes-layer' : 'overlay-notes-layer');
+      if (!svg || !layer) return;
+
+      const cards = Array.from(layer.querySelectorAll('article[data-note-id]'));
+      const centers = {};
+      cards.forEach(c => {
+        const x = parseFloat(c.style.left || '0') + c.offsetWidth / 2;
+        const y = parseFloat(c.style.top || '0') + c.offsetHeight / 2;
+        centers[c.dataset.noteId] = { x, y };
+      });
+
+      const seenPairs = new Set();
+      let pathsHtml = '';
+      for (const idA of Object.keys(centers)) {
+        const noteLinks = aiAnalysis.links[idA] || [];
+        for (const link of noteLinks) {
+          const idB = link.targetId;
+          if (!centers[idB]) continue;
+          const pairKey = [idA, idB].sort().join('__');
+          if (seenPairs.has(pairKey)) continue;
+          seenPairs.add(pairKey);
+
+          const a = centers[idA];
+          const b = centers[idB];
+          const isDup = aiAnalysis.duplicates.some(d => (d.primaryId === idA && d.duplicateId === idB) || (d.primaryId === idB && d.duplicateId === idA));
+          const stroke = isDup ? '#BA0035' : '#00652C';
+          const mx = (a.x + b.x) / 2;
+          const my = Math.min(a.y, b.y) - 26;
+
+          pathsHtml += `<path d="M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="${stroke}" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5 5" />`;
+          pathsHtml += `<circle cx="${mx}" cy="${(a.y + b.y) / 2 - 13}" r="3.5" fill="${stroke}" fill-opacity="0.7" />`;
+        }
+      }
+      svg.innerHTML = pathsHtml;
+    }
+
+    function attachPointerDrag(handle, card, noteId, surface) {
+      handle.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+
+        const container = card.parentElement;
+        const containerRect = container.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+
+        state.zCounter = (state.zCounter || 30) + 1;
+        const note = state.notes.find(n => n.id === noteId);
+        if (note) note.z = state.zCounter;
+        card.style.zIndex = String(state.zCounter);
+        card.classList.add('is-dragging');
+
+        const offsetX = e.clientX - cardRect.left;
+        const offsetY = e.clientY - cardRect.top;
+
+        handle.setPointerCapture(e.pointerId);
+
+        const onMove = (ev) => {
+          const maxX = Math.max(0, containerRect.width - cardRect.width);
+          const maxY = Math.max(0, containerRect.height - cardRect.height);
+          const nextX = Math.max(0, Math.min(maxX, ev.clientX - containerRect.left - offsetX));
+          const nextY = Math.max(0, Math.min(maxY, ev.clientY - containerRect.top - offsetY));
+          card.style.left = `${Math.round(nextX)}px`;
+          card.style.top = `${Math.round(nextY)}px`;
+          drawConnectionLines(surface);
+        };
+
+        const onUp = (ev) => {
+          handle.releasePointerCapture(ev.pointerId);
+          handle.removeEventListener('pointermove', onMove);
+          handle.removeEventListener('pointerup', onUp);
+          handle.removeEventListener('pointercancel', onUp);
+          card.classList.remove('is-dragging');
+
+          if (note) {
+            const x = parseInt(card.style.left, 10) || 0;
+            const y = parseInt(card.style.top, 10) || 0;
+            if (surface === 'hero') note.heroPos = { x, y };
+            else note.overlayPos = { x, y };
+            saveState();
+          }
+          drawConnectionLines(surface);
+        };
+
+        handle.addEventListener('pointermove', onMove);
+        handle.addEventListener('pointerup', onUp);
+        handle.addEventListener('pointercancel', onUp);
+      });
+    }
+
+    let editDebounce = null;
+    function handleLiveNoteEdit(noteId, field, value, activeCardEl) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (!note) return;
+      note[field] = value;
+      note.updatedAt = Date.now();
+      saveState();
+
+      clearTimeout(editDebounce);
+      editDebounce = setTimeout(() => {
+        runAIEngine();
+        document.querySelectorAll('article[data-note-id]').forEach(cardEl => {
+          const id = cardEl.dataset.noteId;
+          const n = state.notes.find(x => x.id === id);
+          if (!n) return;
+          const dup = getDuplicateForNote(id);
+          const nTasks = aiAnalysis.tasks.filter(t => t.noteId === id);
+          const badge = cardEl.querySelector('[data-dup-badge]');
+          if (badge) {
+            if (dup) {
+              badge.textContent = `${dup.score}% dup`;
+              badge.className = 'font-mono text-mono-sm text-light-secondary font-semibold tabular-nums';
+            } else {
+              badge.textContent = aiAnalysis.folders[id] || 'General';
+              badge.className = 'font-mono text-mono-sm text-light-on-surface-variant';
+            }
+          }
+          const footer = cardEl.querySelector('[data-note-footer]');
+          if (footer) {
+            footer.innerHTML = buildNoteFooterHtml(n, dup, nTasks);
+          }
+          if (cardEl !== activeCardEl) {
+            const sel = field === 'title' ? 'input[data-field="title"]' : field === 'secret' ? 'input[data-field="secret"]' : field === 'command' ? 'input[data-field="command"]' : 'textarea.note-editor';
+            const siblingField = cardEl.querySelector(sel);
+            if (siblingField && siblingField.value !== value) siblingField.value = value;
+          }
+        });
+        drawConnectionLines('hero');
+        if (state.overlayOpen) drawConnectionLines('overlay');
+        renderWorkspacePanel();
+        renderOverlaySidebar();
+        renderShowcaseCards();
+        renderPlanIndicators();
+      }, 150);
+    }
+
+    function renderFloatingLayers() {
+      const heroStage = document.getElementById('hero-stage');
+      const heroLayer = document.getElementById('hero-notes-layer');
+      const overlayStage = document.getElementById('overlay-stage');
+      const overlayLayer = document.getElementById('overlay-notes-layer');
+      const pinnedNotes = state.notes.filter(n => n.pinned);
+
+      if (heroLayer && heroStage) {
+        const hw = heroStage.clientWidth || 520;
+        const hh = heroStage.clientHeight || 400;
+        heroLayer.innerHTML = '';
+        pinnedNotes.forEach(note => {
+          heroLayer.appendChild(createFloatingNoteElement(note, 'hero', hw, hh));
+        });
+        requestAnimationFrame(() => drawConnectionLines('hero'));
+      }
+
+      if (overlayLayer && overlayStage && state.overlayOpen) {
+        const ow = overlayStage.clientWidth || 900;
+        const oh = overlayStage.clientHeight || 640;
+        overlayLayer.innerHTML = '';
+        pinnedNotes.forEach(note => {
+          overlayLayer.appendChild(createFloatingNoteElement(note, 'overlay', ow, oh));
+        });
+        requestAnimationFrame(() => drawConnectionLines('overlay'));
+      }
+    }
+
+    function togglePinNote(noteId) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (!note) return;
+      note.pinned = !note.pinned;
+      if (note.pinned) {
+        state.zCounter = (state.zCounter || 30) + 1;
+        note.z = state.zCounter;
+      }
+      saveState();
+      recomputeAndRenderAll();
+      showToast(note.pinned ? `Pinned "${note.title}" to floating overlay` : `Unpinned "${note.title}" (saved in File System)`, 'info');
+    }
+
+    function setNoteColor(noteId, color) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (!note) return;
+      note.color = color;
+      saveState();
+      recomputeAndRenderAll();
+    }
+
+    function deleteNote(noteId) {
+      const idx = state.notes.findIndex(n => n.id === noteId);
+      if (idx === -1) return;
+      const removed = state.notes[idx];
+      state.notes.splice(idx, 1);
+      saveState();
+      recomputeAndRenderAll();
+      showToast(`Deleted "${removed.title}"`, 'info', () => {
+        state.notes.splice(idx, 0, removed);
+        saveState();
+        recomputeAndRenderAll();
+      });
+    }
+
+    function toggleRevealKey(noteId) {
+      state.revealedKeyIds[noteId] = !state.revealedKeyIds[noteId];
+      saveState();
+      recomputeAndRenderAll();
+    }
+
+    function mergeDuplicatePair(dupId) {
+      const dup = aiAnalysis.duplicates.find(d => d.id === dupId);
+      if (!dup) return;
+      const primary = state.notes.find(n => n.id === dup.primaryId);
+      const secondary = state.notes.find(n => n.id === dup.duplicateId);
+      if (!primary || !secondary) return;
+
+      const backupPrimary = structuredClone(primary);
+      const backupSecondary = structuredClone(secondary);
+      const backupIndex = state.notes.findIndex(n => n.id === secondary.id);
+
+      if (secondary.body && !primary.body.toLowerCase().includes(secondary.body.toLowerCase())) {
+        const primaryWords = new Set(normalizeTokens(primary.body));
+        const extraSentences = secondary.body
+          .split(/[\n.]+/)
+          .map(s => s.trim())
+          .filter(s => s && normalizeTokens(s).some(t => !primaryWords.has(t)));
+        if (extraSentences.length > 0) {
+          primary.body = `${primary.body.trim()} ${extraSentences.join('. ')}.`;
+        }
+      }
+      primary.updatedAt = Date.now();
+      state.notes = state.notes.filter(n => n.id !== secondary.id);
+      saveState();
+      recomputeAndRenderAll();
+
+      showToast(`Merged "${secondary.title}" into "${primary.title}"`, 'success', () => {
+        const currIdx = state.notes.findIndex(n => n.id === primary.id);
+        if (currIdx !== -1) state.notes[currIdx] = backupPrimary;
+        state.notes.splice(backupIndex, 0, backupSecondary);
+        saveState();
+        recomputeAndRenderAll();
+      });
+    }
+
+    function promoteNoteTasks(noteId) {
+      const tasks = aiAnalysis.tasks.filter(t => t.noteId === noteId);
+      showToast(`Synced ${tasks.length} extracted task${tasks.length > 1 ? 's' : ''} to your AI Board`, 'success');
+      if (!state.overlayOpen) {
+        setWorkspaceTab('tasks');
+        document.getElementById('ai-workspace').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleTaskDone(taskKey) {
+      if (!taskKey) return;
+      state.completedTaskKeys[taskKey] = !state.completedTaskKeys[taskKey];
+      saveState();
+      recomputeAndRenderAll();
+    }
+
+    function autoGroupOverlayNotes() {
+      const clusters = aiAnalysis.clusters;
+      let colIdx = 0;
+      clusters.forEach(cluster => {
+        let rowY = 76;
+        cluster.noteIds.forEach(id => {
+          const n = state.notes.find(x => x.id === id);
+          if (!n) return;
+          n.pinned = true;
+          n.overlayPos = { x: 36 + (colIdx % 3) * 308, y: rowY };
+          rowY += 205;
+        });
+        colIdx++;
+      });
+      saveState();
+      recomputeAndRenderAll();
+      showToast(`Grouped notes into ${clusters.length} AI cluster${clusters.length > 1 ? 's' : ''}`, 'success');
+    }
+
+    function openComposerModal(type = 'standard') {
+      composerState.type = type;
+      composerState.color = type === 'key' ? 'cream' : 'sage';
+      document.getElementById('composer-form').reset();
+      setComposerType(type);
+      setComposerColor(composerState.color);
+
+      const limited = isFreeLimitReached();
+      document.getElementById('composer-limit-banner').hidden = !limited;
+      document.getElementById('composer-submit-btn').disabled = limited;
+      document.getElementById('composer-submit-btn').classList.toggle('opacity-50', limited);
+
+      document.getElementById('composer-modal').hidden = false;
+      setTimeout(() => document.getElementById('new-note-title').focus(), 40);
+    }
+
+    function closeComposerModal() {
+      document.getElementById('composer-modal').hidden = true;
+    }
+
+    function setComposerType(type) {
+      composerState.type = type;
+      document.getElementById('composer-key-fields').hidden = type !== 'key';
+      document.getElementById('composer-terminal-fields').hidden = type !== 'terminal';
+
+      document.querySelectorAll('.composer-type-btn').forEach(btn => {
+        const active = btn.dataset.newType === type;
+        btn.className = `composer-type-btn rounded-md border px-gutter-sm py-gutter-sm flex flex-col items-center gap-1 font-label text-label-sm transition-colors ${
+          active
+            ? 'bg-note-sage border-light-primary text-note-ink'
+            : 'bg-light-surface-container-low dark:bg-dark-surface-container-high border-light-outline-variant text-light-on-surface-variant'
+        }`;
+      });
+    }
+
+    function setComposerColor(color) {
+      composerState.color = color;
+      document.querySelectorAll('.composer-color-btn').forEach(btn => {
+        const active = btn.dataset.newColor === color;
+        btn.classList.toggle('border-note-ink', active);
+        btn.classList.toggle('border-light-outline-variant', !active);
+      });
+    }
+
+    function handleCreateNote(e) {
+      e.preventDefault();
+      if (isFreeLimitReached()) {
+        openCheckoutModal('business');
+        return;
+      }
+
+      const title = document.getElementById('new-note-title').value.trim();
+      const body = document.getElementById('new-note-body').value.trim();
+      const pinned = document.getElementById('new-note-pinned').checked;
+      const secret = document.getElementById('new-note-secret').value.trim();
+      const shell = document.getElementById('new-note-shell').value;
+      const command = document.getElementById('new-note-command').value.trim();
+
+      if (!title) return;
+
+      state.zCounter = (state.zCounter || 30) + 1;
+      const offset = (state.notes.length % 4) * 28;
+      const newNote = {
+        id: 'n_' + Date.now().toString(36),
+        type: composerState.type,
+        title,
+        body: body || (composerState.type === 'key' ? 'Encrypted secret key note.' : composerState.type === 'terminal' ? 'Saved terminal snippet.' : ''),
+        secret: composerState.type === 'key' ? (secret || 'sk_live_mote_demo_4291') : undefined,
+        shell: composerState.type === 'terminal' ? shell : undefined,
+        command: composerState.type === 'terminal' ? (command || 'npm run deploy') : undefined,
+        color: composerState.color,
+        pinned,
+        heroPos: { x: 42 + offset, y: 120 + offset },
+        overlayPos: { x: 96 + offset * 2, y: 110 + offset },
+        z: state.zCounter,
+        updatedAt: Date.now()
+      };
+
+      state.notes.unshift(newNote);
+      saveState();
+      closeComposerModal();
+      recomputeAndRenderAll();
+
+      const folder = aiAnalysis.folders[newNote.id];
+      showToast(`Created "${title}" · AI sorted into ${folder}`, 'success');
+    }
+
+    function setWorkspaceTab(tab) {
+      state.activeWsTab = tab;
+      saveState();
+      renderWorkspacePanel();
+    }
+
+    function setFolderFilter(folder) {
+      state.activeFolder = folder;
+      saveState();
+      renderWorkspacePanel();
+    }
+
+    function renderWorkspacePanel() {
+      const searchVal = (document.getElementById('workspace-search')?.value || '').trim().toLowerCase();
+      document.getElementById('ws-task-count').textContent = aiAnalysis.tasks.length;
+      document.getElementById('ws-note-count').textContent = state.notes.length;
+
+      document.querySelectorAll('.ws-tab-btn').forEach(btn => {
+        const active = btn.dataset.wsTab === state.activeWsTab;
+        btn.className = `ws-tab-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-colors ${
+          active
+            ? 'bg-light-primary text-light-on-primary'
+            : 'text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high'
+        }`;
+      });
+
+      const container = document.getElementById('workspace-panel-content');
+      if (!container) return;
+
+      const filteredNotes = state.notes.filter(n => {
+        if (!searchVal) return true;
+        return `${n.title} ${n.body} ${n.command || ''} ${aiAnalysis.folders[n.id]}`.toLowerCase().includes(searchVal);
+      });
+
+      if (state.activeWsTab === 'board') {
+        const dupHtml = aiAnalysis.duplicates.length === 0
+          ? `<div class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary">verified</span>
+              <span class="font-body text-body-md">No duplicate notes detected across your workspace.</span>
+            </div>`
+          : aiAnalysis.duplicates.map(dup => {
+              const p = state.notes.find(n => n.id === dup.primaryId);
+              const s = state.notes.find(n => n.id === dup.duplicateId);
+              if (!p || !s) return '';
+              return `
+                <div class="rounded-lg bg-note-rose border border-light-secondary/30 p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md text-note-ink">
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="rounded-full bg-light-secondary text-light-on-secondary px-2 py-0.5 font-mono text-mono-sm tabular-nums">${dup.score}% match</span>
+                      <span class="font-title text-title-md">"${escapeHtml(p.title)}" ↔ "${escapeHtml(s.title)}"</span>
+                    </div>
+                    <p class="font-body text-body-md text-note-ink/75">
+                      Shared keywords: <span class="font-mono text-mono-sm">${escapeHtml(dup.shared.join(', ') || 'overlapping intent')}</span>
+                    </p>
+                  </div>
+                  <button type="button" onclick="mergeDuplicatePair('${dup.id}')" class="shrink-0 rounded-full bg-light-secondary text-light-on-secondary px-gutter-md py-gutter-xs font-label text-label-lg hover:opacity-90">
+                    Merge duplicate
+                  </button>
+                </div>
+              `;
+            }).join('');
+
+        const clustersHtml = aiAnalysis.clusters.map(cluster => {
+          const cNotes = cluster.noteIds
+            .map(id => filteredNotes.find(n => n.id === id))
+            .filter(Boolean);
+          if (cNotes.length === 0) return '';
+          return `
+            <article class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">workspaces</span>
+                  <h3 class="font-title text-title-lg">${escapeHtml(cluster.name)}</h3>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant">${cNotes.length} note${cNotes.length > 1 ? 's' : ''}</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                ${cNotes.map(n => renderBoardNoteMiniCard(n)).join('')}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-gutter-md">
+            ${dupHtml}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">${clustersHtml || '<p class="font-body text-body-md text-light-on-surface-variant">No matching clusters found.</p>'}</div>
+          </div>
+        `;
+      } else if (state.activeWsTab === 'tasks') {
+        const filteredTasks = aiAnalysis.tasks.filter(t => !searchVal || `${t.text} ${t.noteTitle}`.toLowerCase().includes(searchVal));
+        const actionNotes = filteredNotes.filter(n => (aiAnalysis.nextActions[n.id] || []).length > 0);
+
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <div class="lg:col-span-7 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-lg">Extracted Tasks</h3>
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Auto-parsed from sticky notes</span>
+              </div>
+              ${filteredTasks.length === 0
+                ? '<p class="font-body text-body-md text-light-on-surface-variant">Write action items (e.g. "Send invoice tomorrow") inside any sticky note to auto-extract tasks.</p>'
+                : filteredTasks.map(t => `
+                  <label class="flex items-start justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/60 cursor-pointer">
+                    <span class="flex items-start gap-gutter-sm">
+                      <input type="checkbox" data-task-key="${escapeHtml(t.key)}" ${t.done ? 'checked' : ''} onchange="toggleTaskDone(this.dataset.taskKey)" class="mt-1 rounded text-light-primary focus:ring-light-primary" />
+                      <span>
+                        <span class="block font-body text-body-md ${t.done ? 'line-through text-light-on-surface-variant' : ''}">${escapeHtml(t.text)}</span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant">Source: ${escapeHtml(t.noteTitle)}</span>
+                      </span>
+                    </span>
+                    ${t.deadline ? `<span class="shrink-0 rounded-full bg-note-sage text-note-ink px-2 py-0.5 font-mono text-mono-sm">${escapeHtml(t.deadline)}</span>` : ''}
+                  </label>
+                `).join('')
+              }
+            </div>
+
+            <div class="lg:col-span-5 rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary">bolt</span>
+                <h3 class="font-title text-title-lg">AI Suggested Next Actions</h3>
+              </div>
+              ${actionNotes.map(n => (aiAnalysis.nextActions[n.id] || []).map((act, idx) => `
+                <button type="button" onclick="triggerNextAction('${n.id}', ${idx})" class="text-left p-gutter-sm rounded-md bg-note-sage/65 hover:bg-note-sage border border-light-outline-variant text-note-ink flex items-center justify-between gap-2 transition-colors">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class="material-symbols-outlined text-title-md text-light-primary">${escapeHtml(act.icon)}</span>
+                    <span class="truncate font-label text-label-lg">${escapeHtml(act.label)}</span>
+                  </span>
+                  <span class="material-symbols-outlined text-label-lg text-light-primary">arrow_forward</span>
+                </button>
+              `).join('')).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const folderNames = ['All', 'Build', 'Misc', 'General', 'Key Notes', 'Terminal Notes'];
+        const counts = {};
+        folderNames.forEach(f => counts[f] = f === 'All' ? state.notes.length : state.notes.filter(n => aiAnalysis.folders[n.id] === f).length);
+
+        const folderNotes = filteredNotes.filter(n => state.activeFolder === 'All' || aiAnalysis.folders[n.id] === state.activeFolder);
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              ${folderNames.map(f => `
+                <button type="button" onclick="setFolderFilter('${f}')" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-sm border transition-colors ${
+                  state.activeFolder === f
+                    ? 'bg-note-sage border-light-primary text-note-ink'
+                    : 'bg-light-surface-container-lowest dark:bg-dark-surface-container border-light-outline-variant text-light-on-surface-variant'
+                }">
+                  ${escapeHtml(f)} (${counts[f]})
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+              ${folderNotes.length === 0
+                ? `<div class="col-span-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant p-gutter-lg font-body text-body-md text-light-on-surface-variant">No notes in ${escapeHtml(state.activeFolder)} yet.</div>`
+                : folderNotes.map(n => renderBoardNoteMiniCard(n, true)).join('')
+              }
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderBoardNoteMiniCard(note, showFolderBadge = false) {
+      const folder = aiAnalysis.folders[note.id] || 'General';
+      const isRevealed = Boolean(state.revealedKeyIds[note.id]);
+      const links = aiAnalysis.links[note.id] || [];
+      const bg = note.color === 'rose' ? 'bg-note-rose/45' : note.color === 'cream' ? 'bg-note-cream' : 'bg-note-sage/45';
+
+      return `
+        <div class="rounded-lg ${bg} border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm text-note-ink">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="material-symbols-outlined text-title-md text-light-primary shrink-0">${note.type === 'key' ? 'key' : note.type === 'terminal' ? 'terminal' : 'sticky_note_2'}</span>
+                <span class="font-title text-title-md truncate">${escapeHtml(note.title)}</span>
+              </div>
+              ${showFolderBadge ? `<span class="shrink-0 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-2 py-0.5 font-mono text-mono-sm">${escapeHtml(folder)}</span>` : ''}
+            </div>
+
+            ${note.type === 'key' ? `
+              <div class="rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-2 py-1 flex items-center justify-between gap-1">
+                <code class="font-mono text-mono-sm truncate">${escapeHtml(isRevealed ? (note.secret || '') : maskSecret(note.secret))}</code>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="toggleRevealKey('${note.id}')" class="rounded-full px-2 py-0.5 text-label-sm font-label bg-light-surface-container-low border border-light-outline-variant">${isRevealed ? 'Hide' : 'Reveal'}</button>
+                  <button type="button" onclick="copyNoteSecret('${note.id}')" class="rounded-full px-2 py-0.5 text-label-sm font-label bg-light-primary text-light-on-primary">Copy</button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${note.type === 'terminal' ? `
+              <div class="rounded-sm bg-note-ink text-light-surface-container-lowest px-2 py-1.5 flex items-center justify-between gap-1">
+                <code class="font-mono text-mono-sm truncate">$ ${escapeHtml(note.command || '')}</code>
+                <button type="button" onclick="copyNoteCommand('${note.id}')" class="shrink-0 rounded-full px-2 py-0.5 text-label-sm font-label bg-light-primary text-light-on-primary">Copy</button>
+              </div>
+            ` : ''}
+
+            <p class="font-body text-body-md text-note-ink/80">${escapeHtml(note.body)}</p>
+            ${links.length > 0 ? `<p class="font-mono text-mono-sm text-light-primary">Linked: ${escapeHtml(links[0].shared.join(', ') || 'related context')}</p>` : ''}
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-light-outline-variant/60">
+            <button type="button" onclick="togglePinNote('${note.id}')" class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-label text-label-sm ${note.pinned ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-lowest border border-light-outline-variant'}">
+              <span class="material-symbols-outlined text-label-sm">${note.pinned ? 'push_pin' : 'layers'}</span>
+              <span>${note.pinned ? 'Floating' : 'Float on Overlay'}</span>
+            </button>
+            <button type="button" onclick="deleteNote('${note.id}')" title="Delete note" class="w-7 h-7 rounded-full hover:bg-light-error-container text-note-ink/70 hover:text-light-error flex items-center justify-center">
+              <span class="material-symbols-outlined text-label-lg">delete</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShowcaseCards() {
+      const keyBox = document.getElementById('showcase-key-box');
+      const termBox = document.getElementById('showcase-terminal-box');
+      const keyNote = state.notes.find(n => n.type === 'key') || DEFAULT_STATE.notes[2];
+      const termNote = state.notes.find(n => n.type === 'terminal') || DEFAULT_STATE.notes[3];
+
+      if (keyBox) {
+        const revealed = Boolean(state.revealedKeyIds[keyNote.id]);
+        keyBox.innerHTML = `
+          <span class="font-mono text-mono-sm text-note-ink truncate">${escapeHtml(revealed ? keyNote.secret : maskSecret(keyNote.secret))}</span>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="toggleRevealKey('${keyNote.id}')" class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm text-note-ink hover:bg-light-surface-variant">
+              ${revealed ? 'Hide' : 'Reveal'}
+            </button>
+            <button type="button" onclick="copyNoteSecret('${keyNote.id}')" class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-primary-container">
+              Copy
+            </button>
+          </div>
+        `;
+      }
+
+      if (termBox) {
+        termBox.innerHTML = `
+          <code class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface truncate">${escapeHtml(termNote.command)}</code>
+          <button type="button" onclick="copyNoteCommand('${termNote.id}')" class="shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-primary-container">
+            Copy
+          </button>
+        `;
+      }
+    }
+
+    function renderOverlaySidebar() {
+      const el = document.getElementById('overlay-sidebar-content');
+      if (!el || !state.overlayOpen) return;
+
+      const dupSection = aiAnalysis.duplicates.length > 0 ? `
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-secondary uppercase tracking-wide">Duplicates Detected</span>
+          ${aiAnalysis.duplicates.map(d => {
+            const p = state.notes.find(n => n.id === d.primaryId);
+            const s = state.notes.find(n => n.id === d.duplicateId);
+            if (!p || !s) return '';
+            return `
+              <div class="rounded-md bg-note-rose p-gutter-sm border border-light-secondary/30 text-note-ink flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-label-lg">${escapeHtml(s.title)}</span>
+                  <span class="font-mono text-mono-sm text-light-secondary font-bold">${d.score}% dup</span>
+                </div>
+                <p class="font-body text-label-sm">Matches "${escapeHtml(p.title)}"</p>
+                <button type="button" onclick="mergeDuplicatePair('${d.id}')" class="w-fit mt-1 rounded-full bg-light-secondary text-light-on-secondary px-3 py-1 font-label text-label-sm">Merge into primary</button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const clusterSection = `
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase tracking-wide">AI Clusters (${aiAnalysis.clusters.length})</span>
+          ${aiAnalysis.clusters.map(c => `
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-sm border border-light-outline-variant/70">
+              <div class="font-title text-label-lg">${escapeHtml(c.name)}</div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant">${c.noteIds.map(id => escapeHtml(state.notes.find(n => n.id === id)?.title || '')).join(' · ')}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const tasksSection = `
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide">Extracted Tasks (${aiAnalysis.tasks.length})</span>
+          ${aiAnalysis.tasks.map(t => `
+            <label class="flex items-start gap-2 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-2 cursor-pointer">
+              <input type="checkbox" data-task-key="${escapeHtml(t.key)}" ${t.done ? 'checked' : ''} onchange="toggleTaskDone(this.dataset.taskKey)" class="mt-0.5 rounded text-light-primary" />
+              <span class="font-body text-label-lg ${t.done ? 'line-through opacity-60' : ''}">${escapeHtml(t.text)}</span>
+            </label>
+          `).join('') || '<p class="font-body text-body-md text-light-on-surface-variant">No tasks detected yet.</p>'}
+        </div>
+      `;
+
+      const unpinned = state.notes.filter(n => !n.pinned);
+      const vaultSection = `
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide">Saved in File System (${unpinned.length})</span>
+          ${unpinned.map(n => `
+            <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-title text-label-lg truncate">${escapeHtml(n.title)}</div>
+                <div class="font-mono text-mono-sm text-light-on-surface-variant">${escapeHtml(aiAnalysis.folders[n.id])}</div>
+              </div>
+              <button type="button" onclick="togglePinNote('${n.id}')" class="shrink-0 rounded-full bg-light-primary text-light-on-primary px-2.5 py-1 font-label text-label-sm">Float</button>
+            </div>
+          `).join('') || '<p class="font-body text-body-md text-light-on-surface-variant">All notes are currently floating.</p>'}
+        </div>
+      `;
+
+      el.innerHTML = dupSection + clusterSection + tasksSection + vaultSection;
+    }
+
+    function openOverlay() {
+      state.overlayOpen = true;
+      document.getElementById('overlay-modal').hidden = false;
+      document.body.classList.add('overflow-hidden');
+      renderBackgroundApps();
+      renderFloatingLayers();
+      renderOverlaySidebar();
+      renderPlanIndicators();
+    }
+
+    function closeOverlay() {
+      state.overlayOpen = false;
+      document.getElementById('overlay-modal').hidden = true;
+      document.body.classList.remove('overflow-hidden');
+      renderFloatingLayers();
+    }
+
+    function toggleOverlaySidebar() {
+      state.overlaySidebarOpen = !state.overlaySidebarOpen;
+      document.getElementById('overlay-sidebar').hidden = !state.overlaySidebarOpen;
+    }
+
+    function triggerNextAction(noteId, idx) {
+      const actions = aiAnalysis.nextActions[noteId] || [];
+      const act = actions[idx];
+      if (!act) return;
+      if (act.type === 'copy-key') return copyNoteSecret(noteId);
+      if (act.type === 'copy-cmd') return copyNoteCommand(noteId);
+
+      document.getElementById('action-modal-title').textContent = act.title || 'AI Suggested Action';
+      document.getElementById('action-modal-subtitle').textContent = act.subtitle || '';
+      document.getElementById('action-modal-draft').value = act.draft || '';
+      document.getElementById('action-modal').hidden = false;
+    }
+
+    function closeActionModal() {
+      document.getElementById('action-modal').hidden = true;
+    }
+
+    function copyActionDraft() {
+      const txt = document.getElementById('action-modal-draft').value;
+      copyText(txt, 'Draft copied — ready to send');
+      closeActionModal();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.hidden = !menu.hidden;
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyDarkMode();
+    }
+
+    function applyDarkMode() {
+      document.documentElement.classList.toggle('dark', Boolean(state.darkMode));
+      const icon = document.getElementById('dark-mode-icon');
+      if (icon) icon.textContent = state.darkMode ? 'light_mode' : 'dark_mode';
+    }
+
+    function renderPlanIndicators() {
+      const count = state.notes.length;
+      const isPaid = state.plan !== 'starter';
+      const label = isPaid
+        ? `${state.plan === 'team' ? 'Team Ops' : 'Business'} · Unlimited`
+        : `Starter · ${count}/${FREE_NOTE_LIMIT} free`;
+
+      const headerLabel = document.getElementById('header-plan-label');
+      const overlayBadge = document.getElementById('overlay-plan-badge');
+      const heroMeter = document.getElementById('hero-free-meter');
+      const heroStat = document.getElementById('hero-ai-live-stat');
+      const headerCtaText = document.getElementById('header-cta-text');
+      const bizBtn = document.getElementById('business-checkout-btn');
+      const bizBadge = document.getElementById('business-card-badge');
+
+      if (headerLabel) headerLabel.textContent = label;
+      if (overlayBadge) overlayBadge.textContent = label;
+      if (heroMeter) heroMeter.textContent = isPaid ? `${count} notes · Unlimited` : `${count} / ${FREE_NOTE_LIMIT} free notes`;
+      if (heroStat) heroStat.textContent = `AI watching ${count} note${count === 1 ? '' : 's'} · ${aiAnalysis.tasks.length} task${aiAnalysis.tasks.length === 1 ? '' : 's'} · ${aiAnalysis.duplicates.length} dup`;
+
+      if (isPaid) {
+        if (headerCtaText) headerCtaText.textContent = `${state.plan === 'team' ? 'Team Ops' : 'Business'} Active`;
+        if (bizBadge) bizBadge.textContent = 'Active Plan';
+        if (bizBtn) bizBtn.innerHTML = `<span class="material-symbols-outlined text-title-md">check_circle</span><span class="font-label text-label-lg">Business Active</span>`;
+      } else {
+        if (headerCtaText) headerCtaText.textContent = 'Get Business';
+        if (bizBadge) bizBadge.textContent = 'Popular';
+        if (bizBtn) bizBtn.innerHTML = `<span class="font-label text-label-lg">Get Business — $10/mo</span>`;
+      }
+    }
+
+    const MOTE_STRIPE_LINK = 'https://buy.stripe.com/6oU00ka8ncJMfXN208cMM0W';
+    function openCheckoutModal(plan = 'business') {
+      if (plan !== 'team') {
+        // Real checkout: Stripe subscription $10/mo, MOTE20 = 20% off first month.
+        window.location.href = MOTE_STRIPE_LINK + '?prefilled_promo_code=MOTE20';
+        return;
+      }
+      checkoutState.plan = 'team';
+      document.getElementById('checkout-form').hidden = false;
+      document.getElementById('checkout-success').hidden = true;
+      document.getElementById('co-error').hidden = true;
+      updateCheckoutSummary();
+      document.getElementById('checkout-modal').hidden = false;
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').hidden = true;
+    }
+
+    function setCheckoutPlan(plan) {
+      checkoutState.plan = plan;
+      updateCheckoutSummary();
+    }
+
+    function setCheckoutCycle(cycle) {
+      checkoutState.cycle = cycle;
+      updateCheckoutSummary();
+    }
+
+    function adjustCheckoutSeats(delta) {
+      checkoutState.seats = Math.max(2, Math.min(50, checkoutState.seats + delta));
+      updateCheckoutSummary();
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('co-promo').value.trim().toUpperCase();
+      const msg = document.getElementById('co-promo-msg');
+      if (code === 'MOTE20') {
+        checkoutState.discountPct = 20;
+        checkoutState.promoApplied = code;
+        msg.textContent = '20% off applied!';
+        msg.className = 'font-mono text-mono-sm mt-1 text-light-primary';
+      } else if (!code) {
+        checkoutState.discountPct = 0;
+        checkoutState.promoApplied = '';
+        msg.textContent = '';
+      } else {
+        checkoutState.discountPct = 0;
+        checkoutState.promoApplied = '';
+        msg.textContent = 'Invalid code (try MOTE20)';
+        msg.className = 'font-mono text-mono-sm mt-1 text-light-error';
+      }
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const isTeam = checkoutState.plan === 'team';
+      const isAnnual = checkoutState.cycle === 'annual';
+      const unitMonthly = isTeam ? 15 : 10;
+      const units = isTeam ? checkoutState.seats : 1;
+      const cycleMonths = isAnnual ? 12 : 1;
+      const cycleMult = isAnnual ? 0.8 : 1;
+
+      const rawSubtotal = unitMonthly * units * cycleMonths * cycleMult;
+      const discountAmt = rawSubtotal * (checkoutState.discountPct / 100);
+      const total = Math.max(0, rawSubtotal - discountAmt);
+
+      document.querySelectorAll('.co-plan-btn').forEach(b => {
+        const active = b.dataset.coPlan === checkoutState.plan;
+        b.className = `co-plan-btn rounded-sm px-2 py-1.5 font-label text-label-sm border ${active ? 'bg-note-sage border-light-primary text-note-ink' : 'bg-light-surface-container-lowest border-light-outline-variant'}`;
+      });
+      document.querySelectorAll('.co-cycle-btn').forEach(b => {
+        const active = b.dataset.coCycle === checkoutState.cycle;
+        b.className = `co-cycle-btn rounded-sm px-2 py-1.5 font-label text-label-sm border ${active ? 'bg-note-sage border-light-primary text-note-ink' : 'bg-light-surface-container-lowest border-light-outline-variant'}`;
+      });
+
+      document.getElementById('checkout-seats-row').hidden = !isTeam;
+      document.getElementById('checkout-seats-val').textContent = String(checkoutState.seats);
+
+      const desc = isTeam
+        ? `Team Ops (${checkoutState.seats} seats · ${isAnnual ? 'Annual' : 'Monthly'})`
+        : `Business (${isAnnual ? 'Annual' : 'Monthly'})`;
+      document.getElementById('co-summary-desc').textContent = desc;
+      document.getElementById('co-subtotal').textContent = `$${rawSubtotal.toFixed(2)}`;
+      document.getElementById('co-discount-row').hidden = discountAmt <= 0;
+      document.getElementById('co-discount-val').textContent = `-$${discountAmt.toFixed(2)}`;
+      document.getElementById('co-total').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('co-submit-text').textContent = `Pay $${total.toFixed(2)} & Activate ${isTeam ? 'Team Ops' : 'Business'}`;
+    }
+
+    function formatCardNumber(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 16);
+      input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+      const brand = digits.startsWith('4') ? 'VISA' : digits.startsWith('5') ? 'MASTERCARD' : digits.startsWith('3') ? 'AMEX' : 'CARD';
+      document.getElementById('co-card-brand').textContent = brand;
+    }
+
+    function formatExpiry(input) {
+      const digits = input.value.replace(/\D/g, '').slice(0, 4);
+      input.value = digits.length >= 3 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('co-error');
+      const cardDigits = document.getElementById('co-card').value.replace(/\D/g, '');
+      const exp = document.getElementById('co-exp').value;
+      const cvc = document.getElementById('co-cvc').value.replace(/\D/g, '');
+      const email = document.getElementById('co-email').value.trim();
+
+      if (cardDigits.length < 13) {
+        errEl.textContent = 'Please enter a valid card number (at least 13 digits).';
+        errEl.hidden = false;
+        return;
+      }
+      if (!/^\d{2}\/\d{2}$/.test(exp)) {
+        errEl.textContent = 'Please enter expiry as MM/YY.';
+        errEl.hidden = false;
+        return;
+      }
+      if (cvc.length < 3) {
+        errEl.textContent = 'Please enter a valid 3 or 4 digit CVC.';
+        errEl.hidden = false;
+        return;
+      }
+
+      errEl.hidden = true;
+      const btn = document.getElementById('co-submit-btn');
+      btn.disabled = true;
+      document.getElementById('co-submit-text').textContent = 'Processing payment...';
+
+      setTimeout(() => {
+        state.plan = checkoutState.plan;
+        saveState();
+        recomputeAndRenderAll();
+
+        btn.disabled = false;
+        document.getElementById('checkout-form').hidden = true;
+        document.getElementById('checkout-success').hidden = false;
+        document.getElementById('co-success-plan').textContent = checkoutState.plan === 'team' ? 'Team Ops' : 'Business';
+        document.getElementById('co-success-email').textContent = email;
+        document.getElementById('co-receipt-id').textContent = `MOTE-${Math.floor(1000 + Math.random() * 9000)}`;
+        document.getElementById('co-receipt-total').textContent = document.getElementById('co-total').textContent;
+        showToast('Mote Business activated — unlimited notes unlocked!', 'success');
+      }, 850);
+    }
+
+    function recomputeAndRenderAll() {
+      runAIEngine();
+      renderBackgroundApps();
+      renderFloatingLayers();
+      renderWorkspacePanel();
+      renderOverlaySidebar();
+      renderShowcaseCards();
+      renderPlanIndicators();
+    }
+
+    window.addEventListener('resize', () => {
+      renderFloatingLayers();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!document.getElementById('action-modal').hidden) closeActionModal();
+        else if (!document.getElementById('composer-modal').hidden) closeComposerModal();
+        else if (!document.getElementById('checkout-modal').hidden) closeCheckoutModal();
+        else if (state.overlayOpen) closeOverlay();
+      }
+    });
+
+    if (new URLSearchParams(window.location.search).get('business') === 'active') {
+      state.plan = 'business';
+      saveState();
+      history.replaceState({}, '', window.location.pathname);
+      setTimeout(() => showToast('Mote Business active — unlimited notes unlocked. Thank you!', 'success'), 400);
+    }
+    applyDarkMode();
+    recomputeAndRenderAll();
+  </script>
+</body>
+</html>
