@@ -2490,6 +2490,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         window.location.href = MOTE_STRIPE_LINK + '?prefilled_promo_code=MOTE20';
         return;
       }
+      // Team Ops: no on-page card form. Email-to-start until a real Stripe link exists.
+      window.location.href = 'mailto:fredsaylor459@gmail.com?subject=' + encodeURIComponent('Stickover Team Ops — start my team') + '&body=' + encodeURIComponent('Hi Fred, I want Stickover Team Ops ($15/seat). Team size: ');
+      return;
       checkoutState.plan = 'team';
       document.getElementById('checkout-form').hidden = false;
       document.getElementById('checkout-success').hidden = true;
