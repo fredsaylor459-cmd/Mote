@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler
 
 from google import genai
 
-DEFAULT_MODEL = "models/gemini-4-hydrogen"  # as in Fred's file; override via GEMINI_MODEL
+DEFAULT_MODEL = "gemini-4-hydrogen"  # Interactions API wants the bare model id, no "models/" prefix
 
 
 class handler(BaseHTTPRequestHandler):
@@ -38,14 +38,18 @@ class handler(BaseHTTPRequestHandler):
                 model=os.environ.get("GEMINI_MODEL", DEFAULT_MODEL),
                 input=prompt,
                 tools=[{"type": "google_search"}, {"type": "url_context"}],
-                generation_config={"max_output_tokens": 65536, "thinking_level": "high"},
-                response_mime_type="application/json",
+                # Light config: high thinking + 65k tokens hung past 60s on a
+                # one-sentence test (2026-12-14). Low thinking answers fast.
+                generation_config={"max_output_tokens": 2048, "thinking_level": "low"},
             )
         except Exception as exc:  # surface the real error, don't hide it
             return self._send(502, {"error": f"Gemini call failed: {exc}"})
 
-        last = interaction.steps[-1] if getattr(interaction, "steps", None) else None
-        return self._send(200, {"result": str(last) if last is not None else str(interaction)})
+        text = getattr(interaction, "output_text", None)
+        if not text:
+            last = interaction.steps[-1] if getattr(interaction, "steps", None) else None
+            text = str(last) if last is not None else str(interaction)
+        return self._send(200, {"result": text})
 
     def do_GET(self):
         return self._send(200, {"ok": True, "usage": 'POST /api/ask {"input": "your question"}'})
