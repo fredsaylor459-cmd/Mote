@@ -16,8 +16,8 @@
 
 
   // +Note button: draggable, remembers position, defaults bottom-left clear of send arrows.
-  chrome.storage.local.get("soAddPos", (d) => {
-    if (d.soAddPos) { addBtn.style.left = d.soAddPos.x + "px"; addBtn.style.top = d.soAddPos.y + "px"; addBtn.style.bottom = "auto"; }
+  chrome.storage.local.get("soAddPos2", (d) => {
+    if (d.soAddPos2) { addBtn.style.left = d.soAddPos2.x + "px"; addBtn.style.top = d.soAddPos2.y + "px"; addBtn.style.bottom = "auto"; }
   });
   let dragMoved = false;
   addBtn.addEventListener("mousedown", (e) => {
@@ -31,7 +31,7 @@
     };
     const up = () => {
       removeEventListener("mousemove", move); removeEventListener("mouseup", up);
-      if (dragMoved) chrome.storage.local.set({ soAddPos: { x: addBtn.offsetLeft, y: addBtn.offsetTop } });
+      if (dragMoved) chrome.storage.local.set({ soAddPos2: { x: addBtn.offsetLeft, y: addBtn.offsetTop } });
     };
     addEventListener("mousemove", move); addEventListener("mouseup", up);
   });
