@@ -2523,7 +2523,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     function applyPromoCode() {
       const code = document.getElementById('co-promo').value.trim().toUpperCase();
       const msg = document.getElementById('co-promo-msg');
-      if (code === 'MOTE20') {
+      const FREE_PASSES = ['SAYLOR-FREE-1','SAYLOR-FREE-2','SAYLOR-FREE-3','SAYLOR-FREE-4'];
+      if (FREE_PASSES.includes(code)) {
+        checkoutState.discountPct = 100;
+        checkoutState.promoApplied = code;
+        msg.textContent = 'Free pass applied — Business is on us. Welcome aboard!';
+        msg.className = 'font-mono text-mono-sm mt-1 text-light-primary';
+        try { localStorage.setItem('stickoverFreePass', code); } catch(e) {}
+      } else if (code === 'MOTE20') {
         checkoutState.discountPct = 20;
         checkoutState.promoApplied = code;
         msg.textContent = '20% off applied!';
