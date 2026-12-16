@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler
 
 from google import genai
 
-DEFAULT_MODEL = "gemini-4-hydrogen"  # Interactions API wants the bare model id, no "models/" prefix
+DEFAULT_MODEL = "gemini-2.5-flash"
 
 
 class handler(BaseHTTPRequestHandler):
