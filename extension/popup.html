@@ -1,14 +1,18 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><style>
-body{font-family:system-ui,sans-serif;width:280px;padding:12px;background:#fff7ae;color:#222}
-h3{margin:0 0 8px}input{width:100%;box-sizing:border-box;padding:6px;margin:4px 0}
-button{width:100%;padding:8px;border:0;border-radius:6px;background:#222;color:#fff7ae;font-weight:700;cursor:pointer}
-small{display:block;margin-top:8px;color:#555}
+body{font-family:system-ui,sans-serif;width:300px;padding:16px;background:#fff7ae;color:#222}
+h3{margin:0 0 6px;font-size:20px}p{margin:6px 0;font-size:13px;line-height:1.5}
+input{width:100%;box-sizing:border-box;padding:8px;margin:4px 0;border:1px solid #ccc;border-radius:6px}
+button{width:100%;padding:10px;border:0;border-radius:8px;background:#222;color:#fff7ae;font-weight:700;cursor:pointer;font-size:14px}
+kbd{background:#222;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px}
+small{display:block;margin-top:10px;color:#555;line-height:1.6}
 </style></head><body>
 <h3>📌 Stickover</h3>
-<label>AI endpoint URL
-<input id="endpoint" placeholder="https://gemini-ask.vercel.app/api/ask"></label>
+<p>Sticky notes that float over every web page. Click the <b>+ Note</b> tab on the left edge of any page to add one. Drag notes by their top bar.</p>
+<p><kbd>Ctrl+Shift+S</kbd> see all notes<br><kbd>Ctrl+Shift+N</kbd> new note<br><kbd>Ctrl+Shift+H</kbd> hide / show notes</p>
+<label style="font-size:12px">AI endpoint (already set for you)
+<input id="endpoint" placeholder="https://mote-eta-weld.vercel.app/api/ask"></label>
 <button id="save">Save</button>
-<small>Notes float over every page. Use “Link email” on a note to attach the email you're viewing, “Ask AI” to send the note to your Gemini endpoint.</small>
+<small>“Link email” attaches the email you're viewing to a note. “Ask AI” sends the note text to the AI and writes the answer back into the note. Notes save automatically.</small>
 <script src="popup.js"></script>
 </body></html>

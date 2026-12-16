@@ -90,10 +90,10 @@
         drawLinks(); save();
       } else if (act === "ai") {
         const { aiEndpoint } = await chrome.storage.local.get("aiEndpoint");
-        if (!aiEndpoint) { alert("Set your AI endpoint in the Stickover popup first."); return; }
+        const endpoint = aiEndpoint || "https://mote-eta-weld.vercel.app/api/ask";
         e.target.textContent = "Thinking…";
         try {
-          const r = await fetch(aiEndpoint, {
+          const r = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ input: note.text || document.title }),
@@ -102,7 +102,7 @@
           note.text = (note.text ? note.text + "\n\n🤖 " : "🤖 ") + (data.result || data.error || "No answer");
           body.value = note.text; save();
         } catch (err) {
-          alert("AI call failed: " + err.message);
+          note.text = (note.text||"") + "\n\n🤖 AI didn't answer — try again in a minute."; body.value = note.text; save();
         } finally {
           e.target.textContent = "Ask AI";
         }
@@ -127,7 +127,7 @@
 
   addBtn.addEventListener("click", () => {
     const note = { id: Date.now(), x: 40 + notes.length * 24, y: 40 + notes.length * 24, text: "", links: [] };
-    notes.push(note); render(note); save();
+    notes.push(note); render(note); save(); setTimeout(()=>layer.querySelector(".so-note:last-of-type .so-body")?.focus(),50);
   });
 
   chrome.storage.local.get(storeKey, (data) => {

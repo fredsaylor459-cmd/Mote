@@ -1,8 +1,8 @@
 #stickover-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483646;font-family:system-ui,sans-serif}
-.so-note{position:absolute;width:220px;min-height:140px;background:#fff7ae;color:#222;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:auto;display:flex;flex-direction:column}
+.so-note{position:absolute;width:260px;min-height:170px;background:#fff7ae;color:#222;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:auto;display:flex;flex-direction:column}
 .so-head{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;cursor:move;background:rgba(0,0,0,.08);border-radius:6px 6px 0 0;font-size:11px;font-weight:700}
 .so-head button{border:0;background:transparent;cursor:pointer;font-size:12px;padding:2px 4px}
-.so-body{flex:1;border:0;background:transparent;resize:none;padding:8px;font-size:13px;outline:none}
+.so-body{flex:1;border:0;background:transparent;resize:none;padding:10px;font-size:15px;line-height:1.45;outline:none}
 .so-links{padding:4px 8px;font-size:11px;word-break:break-all}
 .so-links a{color:#0b57d0}
 .so-foot{display:flex;gap:4px;padding:4px 8px 8px}
